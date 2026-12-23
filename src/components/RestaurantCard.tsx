@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { MapPin, Star, Clock } from 'lucide-react'
+import { MapPin, Clock } from 'lucide-react'
 import type { Restaurant } from '@/data/restaurants'
 import { suburbLabels } from '@/data/restaurants'
 
@@ -38,12 +38,6 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
             </div>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-          {/* Rating overlay */}
-          <div className="absolute bottom-3 left-3 flex items-center gap-1 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-full">
-            <Star className="w-3.5 h-3.5 fill-turmeric-400 text-turmeric-400" />
-            <span className="text-xs font-bold text-kopi">{restaurant.rating}</span>
-            <span className="text-xs text-gray-500">({restaurant.reviewCount.toLocaleString()})</span>
-          </div>
         </div>
 
         {/* Content */}

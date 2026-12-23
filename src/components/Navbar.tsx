@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Search, Menu, X, ChefHat } from 'lucide-react'
+import { Search, Menu, X, ChefHat, Map } from 'lucide-react'
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -19,6 +19,7 @@ export function Navbar() {
   const navLinks = [
     { href: '/dishes', label: 'Dishes' },
     { href: '/restaurants', label: 'Restaurants' },
+    { href: '/map', label: 'Map' },
     { href: '/search', label: 'Search' },
   ]
 

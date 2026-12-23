@@ -1,11 +1,31 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import dynamic from 'next/dynamic'
+import Link from 'next/link'
 import { restaurants, suburbLabels, priceRangeLabel, type Suburb, type PriceRange } from '@/data/restaurants'
 import { RestaurantCard } from '@/components/RestaurantCard'
-import { SlidersHorizontal, X, MapPin } from 'lucide-react'
+import { SlidersHorizontal, X, MapPin, List, Map } from 'lucide-react'
+
+const FullMap = dynamic(
+  () => import('@/components/map/FullMap').then(m => m.FullMap),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex-1 flex items-center justify-center bg-gray-50 min-h-[500px]">
+        <div className="text-center">
+          <div className="text-4xl mb-3 animate-pulse">🗺️</div>
+          <p className="text-gray-500 text-sm">Loading map…</p>
+        </div>
+      </div>
+    ),
+  }
+)
+
+type ViewMode = 'list' | 'map'
 
 export default function RestaurantsPage() {
+  const [view, setView] = useState<ViewMode>('list')
   const [selectedSuburb, setSelectedSuburb] = useState<Suburb | 'all'>('all')
   const [selectedPrice, setSelectedPrice] = useState<PriceRange | 'all'>('all')
   const [halalOnly, setHalalOnly] = useState(false)
@@ -60,7 +80,7 @@ export default function RestaurantsPage() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 mt-8">
-        {/* Search + filter row */}
+        {/* Search + filter + view toggle row */}
         <div className="flex gap-3 mb-6 flex-wrap">
           <input
             type="text"
@@ -89,13 +109,32 @@ export default function RestaurantsPage() {
               Clear
             </button>
           )}
+
+          {/* View toggle */}
+          <div className="flex rounded-full border-2 border-gray-200 overflow-hidden bg-white ml-auto">
+            <button
+              onClick={() => setView('list')}
+              className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold transition-colors ${
+                view === 'list' ? 'bg-kopi text-white' : 'text-gray-600 hover:bg-gray-50'
+              }`}
+            >
+              <List className="w-4 h-4" /> List
+            </button>
+            <button
+              onClick={() => setView('map')}
+              className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold transition-colors ${
+                view === 'map' ? 'bg-kopi text-white' : 'text-gray-600 hover:bg-gray-50'
+              }`}
+            >
+              <Map className="w-4 h-4" /> Map
+            </button>
+          </div>
         </div>
 
         {/* Filter panel */}
         {showFilters && (
           <div className="bg-white rounded-2xl p-6 shadow-md mb-6 border border-gray-100">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {/* Suburb */}
               <div>
                 <label className="block text-sm font-semibold text-kopi mb-3">📍 Suburb</label>
                 <div className="flex flex-wrap gap-2">
@@ -106,9 +145,7 @@ export default function RestaurantsPage() {
                     All Suburbs
                   </button>
                   {suburbs.map(s => (
-                    <button
-                      key={s}
-                      onClick={() => setSelectedSuburb(s)}
+                    <button key={s} onClick={() => setSelectedSuburb(s)}
                       className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${selectedSuburb === s ? 'bg-chili-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
                     >
                       {suburbLabels[s]}
@@ -117,20 +154,16 @@ export default function RestaurantsPage() {
                 </div>
               </div>
 
-              {/* Price */}
               <div>
                 <label className="block text-sm font-semibold text-kopi mb-3">💰 Budget</label>
                 <div className="flex gap-2">
-                  <button
-                    onClick={() => setSelectedPrice('all')}
+                  <button onClick={() => setSelectedPrice('all')}
                     className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${selectedPrice === 'all' ? 'bg-chili-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
                   >
                     Any
                   </button>
                   {prices.map(p => (
-                    <button
-                      key={p}
-                      onClick={() => setSelectedPrice(p)}
+                    <button key={p} onClick={() => setSelectedPrice(p)}
                       className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${selectedPrice === p ? 'bg-chili-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
                     >
                       {p}
@@ -139,26 +172,15 @@ export default function RestaurantsPage() {
                 </div>
               </div>
 
-              {/* Dietary toggles */}
               <div>
                 <label className="block text-sm font-semibold text-kopi mb-3">🥗 Dietary</label>
                 <div className="flex flex-col gap-2">
                   <label className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={halalOnly}
-                      onChange={e => setHalalOnly(e.target.checked)}
-                      className="w-4 h-4 accent-chili-600"
-                    />
+                    <input type="checkbox" checked={halalOnly} onChange={e => setHalalOnly(e.target.checked)} className="w-4 h-4 accent-chili-600" />
                     <span className="text-sm text-gray-700">✓ Halal certified only</span>
                   </label>
                   <label className="flex items-center gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={vegOnly}
-                      onChange={e => setVegOnly(e.target.checked)}
-                      className="w-4 h-4 accent-chili-600"
-                    />
+                    <input type="checkbox" checked={vegOnly} onChange={e => setVegOnly(e.target.checked)} className="w-4 h-4 accent-chili-600" />
                     <span className="text-sm text-gray-700">🥬 Has vegetarian options</span>
                   </label>
                 </div>
@@ -167,50 +189,67 @@ export default function RestaurantsPage() {
           </div>
         )}
 
-        {/* Suburb quick filters */}
-        <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-2 mb-6">
-          <button
-            onClick={() => setSelectedSuburb('all')}
-            className={`flex-shrink-0 flex items-center gap-1 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-              selectedSuburb === 'all' ? 'bg-chili-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
-            }`}
-          >
-            <MapPin className="w-3 h-3" />
-            All Melbourne
-          </button>
-          {suburbs.filter(s => restaurants.some(r => r.suburb === s)).map(s => (
+        {/* Suburb quick filters (list view only) */}
+        {view === 'list' && (
+          <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-2 mb-6">
             <button
-              key={s}
-              onClick={() => setSelectedSuburb(s)}
-              className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
-                selectedSuburb === s ? 'bg-chili-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
+              onClick={() => setSelectedSuburb('all')}
+              className={`flex-shrink-0 flex items-center gap-1 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                selectedSuburb === 'all' ? 'bg-chili-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
               }`}
             >
-              {suburbLabels[s]}
+              <MapPin className="w-3 h-3" /> All Melbourne
             </button>
-          ))}
-        </div>
-
-        {/* Count */}
-        <div className="text-sm text-gray-500 mb-5">
-          Showing <span className="font-semibold text-kopi">{filtered.length}</span> restaurant{filtered.length !== 1 ? 's' : ''}
-          {hasActiveFilters && <span className="text-chili-500"> (filtered)</span>}
-        </div>
-
-        {/* Grid */}
-        {filtered.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map(r => (
-              <RestaurantCard key={r.id} restaurant={r} />
+            {suburbs.filter(s => restaurants.some(r => r.suburb === s)).map(s => (
+              <button key={s} onClick={() => setSelectedSuburb(s)}
+                className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                  selectedSuburb === s ? 'bg-chili-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
+                }`}
+              >
+                {suburbLabels[s]}
+              </button>
             ))}
           </div>
-        ) : (
-          <div className="text-center py-20">
-            <div className="text-5xl mb-4">🗺️</div>
-            <h3 className="text-xl font-bold text-kopi mb-2">No restaurants found lah</h3>
-            <p className="text-gray-500 mb-4">Try adjusting your filters, can?</p>
-            <button onClick={clearFilters} className="btn-primary">Clear all filters</button>
+        )}
+
+        {/* Count + map CTA */}
+        <div className="text-sm text-gray-500 mb-5 flex items-center justify-between">
+          <span>
+            Showing <span className="font-semibold text-kopi">{filtered.length}</span> restaurant{filtered.length !== 1 ? 's' : ''}
+            {hasActiveFilters && <span className="text-chili-500"> (filtered)</span>}
+          </span>
+          {view === 'list' && (
+            <Link href="/map" className="flex items-center gap-1 text-chili-600 hover:text-chili-700 font-medium text-xs">
+              <Map className="w-3.5 h-3.5" /> Open full map
+            </Link>
+          )}
+        </div>
+
+        {/* Map view */}
+        {view === 'map' && (
+          <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-md" style={{ height: '620px', display: 'flex', flexDirection: 'column' }}>
+            <FullMap restaurants={filtered} />
           </div>
+        )}
+
+        {/* List view */}
+        {view === 'list' && (
+          <>
+            {filtered.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filtered.map(r => (
+                  <RestaurantCard key={r.id} restaurant={r} />
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-20">
+                <div className="text-5xl mb-4">🗺️</div>
+                <h3 className="text-xl font-bold text-kopi mb-2">No restaurants found lah</h3>
+                <p className="text-gray-500 mb-4">Try adjusting your filters, can?</p>
+                <button onClick={clearFilters} className="btn-primary">Clear all filters</button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>

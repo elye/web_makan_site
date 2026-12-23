@@ -1,10 +1,16 @@
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, MapPin, Phone, Clock, Star, ExternalLink, CheckCircle, XCircle } from 'lucide-react'
+import dynamic from 'next/dynamic'
+import { ArrowLeft, MapPin, Clock, CheckCircle, XCircle } from 'lucide-react'
 import { restaurants, suburbLabels, priceRangeLabel } from '@/data/restaurants'
 import { dishes } from '@/data/dishes'
 import { DishCard } from '@/components/DishCard'
+
+const RestaurantMap = dynamic(
+  () => import('@/components/map/RestaurantMap').then(m => m.RestaurantMap),
+  { ssr: false, loading: () => <div className="w-full h-64 bg-gray-100 rounded-2xl animate-pulse" /> }
+)
 
 export function generateStaticParams() {
   return restaurants.map(r => ({ id: r.id }))
@@ -24,8 +30,6 @@ export default function RestaurantPage({ params }: { params: { id: string } }) {
   if (!restaurant) notFound()
 
   const servingDishes = dishes.filter(d => restaurant.dishIds.includes(d.id))
-
-  const starRating = Math.round(restaurant.rating * 2) / 2
 
   return (
     <div className="pt-16 pb-16 min-h-screen bg-coconut">
@@ -66,18 +70,6 @@ export default function RestaurantPage({ params }: { params: { id: string } }) {
           <h1 className="text-4xl md:text-5xl font-black text-white" style={{ fontFamily: 'Playfair Display, serif' }}>
             {restaurant.name}
           </h1>
-          <div className="flex items-center gap-2 mt-2">
-            <div className="flex">
-              {[1, 2, 3, 4, 5].map(i => (
-                <Star
-                  key={i}
-                  className={`w-4 h-4 ${i <= Math.round(restaurant.rating) ? 'fill-turmeric-400 text-turmeric-400' : 'fill-transparent text-white/30'}`}
-                />
-              ))}
-            </div>
-            <span className="text-white font-bold">{restaurant.rating}</span>
-            <span className="text-white/60 text-sm">({restaurant.reviewCount.toLocaleString()} reviews)</span>
-          </div>
         </div>
       </div>
 
@@ -214,6 +206,28 @@ export default function RestaurantPage({ params }: { params: { id: string } }) {
                 Get Directions
               </a>
             </div>
+          </div>
+        </div>
+
+        {/* Map */}
+        <div className="mt-10">
+          <h2 className="section-title text-2xl mb-4">📍 Find us on the map</h2>
+          <RestaurantMap
+            restaurants={[restaurant]}
+            highlightId={restaurant.id}
+            height="320px"
+            zoom={16}
+          />
+          <div className="flex items-center justify-between mt-3">
+            <p className="text-sm text-gray-500">{restaurant.address}</p>
+            <a
+              href={`https://maps.google.com/?q=${encodeURIComponent(restaurant.address)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-chili-600 hover:text-chili-700 font-medium flex items-center gap-1"
+            >
+              Open in Google Maps ↗
+            </a>
           </div>
         </div>
 

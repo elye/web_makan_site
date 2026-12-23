@@ -6,19 +6,23 @@ export interface OpeningHours {
   hours: string
 }
 
+export interface LatLng {
+  lat: number
+  lng: number
+}
+
 export interface Restaurant {
   id: string
   name: string
   suburb: Suburb
   address: string
+  coords: LatLng
   priceRange: PriceRange
   isHalal: boolean
   hasVegetarianOptions: boolean
   phone?: string
   website?: string
   instagram?: string
-  rating: number
-  reviewCount: number
   heroImage: string
   galleryImages: string[]
   description: string
@@ -38,12 +42,11 @@ export const restaurants: Restaurant[] = [
     name: 'Mamak on Swanston',
     suburb: 'cbd',
     address: '366 Swanston St, Melbourne CBD VIC 3000',
+    coords: { lat: -37.8102, lng: 144.9637 },
     priceRange: '$',
     isHalal: true,
     hasVegetarianOptions: true,
-    phone: '(03) 9000 1234',
-    rating: 4.6,
-    reviewCount: 1842,
+
     heroImage: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80',
     galleryImages: [
       'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80',
@@ -70,12 +73,10 @@ This place has become a sort of community centre for Malaysians in Melbourne. Yo
     name: 'Nyonya Kitchen',
     suburb: 'richmond',
     address: '248 Bridge Rd, Richmond VIC 3121',
+    coords: { lat: -37.8233, lng: 144.9937 },
     priceRange: '$$',
     isHalal: false,
     hasVegetarianOptions: true,
-    phone: '(03) 9000 5678',
-    rating: 4.7,
-    reviewCount: 1123,
     heroImage: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80',
     galleryImages: [
       'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&q=80',
@@ -103,12 +104,10 @@ The interior has that rattan furniture, batik tablecloth energy that makes you f
     name: 'Rempah Melbourne',
     suburb: 'fitzroy',
     address: '192 Smith St, Fitzroy VIC 3065',
+    coords: { lat: -37.7985, lng: 144.9793 },
     priceRange: '$$',
     isHalal: true,
     hasVegetarianOptions: true,
-    phone: '(03) 9000 9999',
-    rating: 4.5,
-    reviewCount: 892,
     heroImage: 'https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=800&q=80',
     galleryImages: [
       'https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=400&q=80',
@@ -133,12 +132,10 @@ Modern presentation but zero compromise on authenticity — the nasi lemak comes
     name: 'Kopitiam by the Yarra',
     suburb: 'cbd',
     address: '12 Flinders Lane, Melbourne CBD VIC 3000',
+    coords: { lat: -37.8172, lng: 144.9686 },
     priceRange: '$$',
     isHalal: false,
     hasVegetarianOptions: true,
-    phone: '(03) 9000 3344',
-    rating: 4.4,
-    reviewCount: 1456,
     heroImage: 'https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800&q=80',
     galleryImages: [
       'https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=400&q=80',
@@ -164,12 +161,10 @@ The Hainanese Chicken Rice here is probably the best in Melbourne — the chicke
     name: "Aunty May's Malaysian Kitchen",
     suburb: 'footscray',
     address: '73 Hopkins St, Footscray VIC 3011',
+    coords: { lat: -37.8003, lng: 144.8996 },
     priceRange: '$',
     isHalal: true,
     hasVegetarianOptions: true,
-    phone: '(03) 9000 7788',
-    rating: 4.8,
-    reviewCount: 2341,
     heroImage: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80',
     galleryImages: [
       'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80',
@@ -194,12 +189,10 @@ The nasi lemak here has been featured in multiple food publications and the queu
     name: 'Penang Corner',
     suburb: 'box-hill',
     address: '14 Main St, Box Hill VIC 3128',
+    coords: { lat: -37.8195, lng: 145.1228 },
     priceRange: '$$',
     isHalal: false,
     hasVegetarianOptions: true,
-    phone: '(03) 9000 4455',
-    rating: 4.5,
-    reviewCount: 967,
     heroImage: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=800&q=80',
     galleryImages: [
       'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&q=80',
@@ -224,12 +217,10 @@ The char kway teow comes close to Penang's best — the wok is screaming hot, th
     name: 'Klang BKT House',
     suburb: 'glen-waverley',
     address: '25 Kingsway, Glen Waverley VIC 3150',
+    coords: { lat: -37.8793, lng: 145.1631 },
     priceRange: '$$',
     isHalal: false,
     hasVegetarianOptions: false,
-    phone: '(03) 9000 6677',
-    rating: 4.6,
-    reviewCount: 743,
     heroImage: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80',
     galleryImages: [
       'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&q=80',

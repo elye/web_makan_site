@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { Search, ArrowRight, MapPin, Star, Flame } from 'lucide-react'
+import { Search, ArrowRight, MapPin, Flame, Map } from 'lucide-react'
 import { dishes, categoryLabels, categoryEmoji, type Category } from '@/data/dishes'
 import { restaurants } from '@/data/restaurants'
 import { DishCard } from '@/components/DishCard'
@@ -13,42 +13,42 @@ const moods = [
     emoji: '🔥',
     label: 'Confirm Spicy',
     description: 'Your mouth will thank you later... or not',
-    href: '/dishes?spice=4',
+    href: '/search?q=spicy',
     bg: 'from-chili-500 to-chili-700',
   },
   {
     emoji: '🌙',
     label: 'Late Night Mamak',
     description: '2am hunger? We got you covered lah',
-    href: '/restaurants?tags=late-night',
+    href: '/search?q=late-night',
     bg: 'from-indigo-500 to-purple-700',
   },
   {
     emoji: '💚',
     label: 'No Pork, No Problem',
     description: 'Halal and veg-friendly options here',
-    href: '/dishes?dietary=halal',
+    href: '/search?q=halal',
     bg: 'from-pandan-500 to-pandan-700',
   },
   {
     emoji: '🏮',
     label: 'Comfort Food',
     description: 'Missing home? These dishes hit different',
-    href: '/dishes?tags=comfort-food',
+    href: '/search?q=comfort-food',
     bg: 'from-turmeric-500 to-orange-600',
   },
   {
     emoji: '👛',
     label: 'On a Budget',
     description: 'Shiok food that won\'t break your wallet',
-    href: '/restaurants?price=$',
+    href: '/search?q=budget',
     bg: 'from-blue-500 to-blue-700',
   },
   {
     emoji: '👨‍👩‍👧‍👦',
     label: 'Group Makan',
     description: 'Bring the whole gang, the more the merrier',
-    href: '/restaurants?tags=group-dining',
+    href: '/restaurants',
     bg: 'from-pink-500 to-rose-600',
   },
 ]
@@ -218,9 +218,14 @@ export default function HomePage() {
             <h2 className="section-title">Top Restaurants</h2>
             <p className="text-gray-500 mt-1">The places Malaysians actually go to, not tourist trap one</p>
           </div>
-          <Link href="/restaurants" className="flex items-center gap-1 text-chili-600 hover:text-chili-700 font-medium text-sm">
-            See all <ArrowRight className="w-4 h-4" />
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link href="/map" className="flex items-center gap-1 text-kopi hover:text-chili-600 font-medium text-sm border border-gray-200 px-3 py-1.5 rounded-full hover:border-chili-300 transition-colors">
+              <Map className="w-3.5 h-3.5" /> Map view
+            </Link>
+            <Link href="/restaurants" className="flex items-center gap-1 text-chili-600 hover:text-chili-700 font-medium text-sm">
+              See all <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
