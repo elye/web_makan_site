@@ -37,9 +37,9 @@ Then comes the sambal. This is where the magic happens, can? The dried chilli sa
 
 In Melbourne, the best ones come with optional add-ons like rendang, ayam goreng, or even sotong. Eat it wrapped in banana leaf and you will feel like you are back in KL mamak for real one.`,
     funFact: 'In Malaysia, Nasi Lemak is eaten for breakfast, lunch, dinner, and also supper. No wrong time to eat one, bro.',
-    heroImage: 'https://images.unsplash.com/photo-1567529684892-09290a1b2d05?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1770966485209-e20d97337f1a?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1567529684892-09290a1b2d05?w=400&q=80',
+      'https://images.unsplash.com/photo-1770966485209-e20d97337f1a?w=400&q=80',
     ],
     restaurantIds: ['aunty-mays', 'nyonya-kitchen', 'rempah-melbourne', 'mamak-on-swanston', 'kopitiam-cbd'],
     tags: ['breakfast', 'coconut-rice', 'sambal', 'national-dish', 'comfort-food'],
@@ -61,9 +61,9 @@ The secret? Wok hei — that smoky, charred breath of a super-hot wok that you s
 
 Penang style is different from KL style — Penang one is lighter, with more emphasis on the cockles and prawn. Some places in Melbourne even do a vegetarian version (minus the cockles la), but purists will tell you the pork lard is what makes it sing. You decide lah!`,
     funFact: 'The best Char Kway Teow in Penang is usually sold by old uncle or aunty at hawker stall, and the queue can be 45 minutes. Worth it or not? Ask any Penangite — confirm worth it.',
-    heroImage: 'https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1791408842505-0e14eb77f5d8?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=400&q=80',
+      'https://images.unsplash.com/photo-1791408842505-0e14eb77f5d8?w=400&q=80',
     ],
     restaurantIds: ['aunty-mays', 'kopitiam-cbd', 'penang-corner'],
     tags: ['noodles', 'wok-hei', 'penang', 'street-food', 'seafood'],
@@ -85,9 +85,9 @@ The standard order at any mamak: roti kosong (plain), roti telur (with egg), or 
 
 In Melbourne the mamak-style roti is spot on at several places. Eat with dhal, chicken curry, or fish curry. Some people even eat it with sugar or condensed milk — sounds weird but actually quite nice leh. Don't judge until you try.`,
     funFact: 'Roti Canai actually came from the Indian subcontinent ("Canai" may come from Chennai), but Malaysians have made it so entirely their own that it feels 100% Malaysian.',
-    heroImage: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1768967032487-b6ef958a017e?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80',
+      'https://images.unsplash.com/photo-1768967032487-b6ef958a017e?w=400&q=80',
     ],
     restaurantIds: ['mamak-on-swanston', 'rempah-melbourne', 'kopitiam-cbd'],
     tags: ['breakfast', 'mamak', 'flatbread', 'vegetarian-friendly', 'indian-malay'],
@@ -108,9 +108,9 @@ Curry Laksa (what most Melbourne restaurants serve) has thick rice noodles swimm
 
 Penang Asam Laksa is a completely different beast — no coconut milk, instead a sour, spicy fish-based broth made from mackerel with tamarind. It is an acquired taste but once you fall in love with it, nothing else comes close. The hae ko (prawn paste) on top is the final boss.`,
     funFact: 'Laksa was voted one of the World\'s 50 Most Delicious Foods by CNN Travel. All Malaysians agreed this was the most obvious news of the year.',
-    heroImage: 'https://images.unsplash.com/photo-1555126634-323283e090fa?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1768703321790-e09a80a46f2c?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&q=80',
+      'https://images.unsplash.com/photo-1768703321790-e09a80a46f2c?w=400&q=80',
     ],
     restaurantIds: ['nyonya-kitchen', 'penang-corner', 'mamak-on-swanston', 'rempah-melbourne'],
     tags: ['noodles', 'coconut-curry', 'spicy', 'seafood', 'peranakan'],
@@ -132,9 +132,9 @@ There are two main styles: Klang style (from Selangor) which is dark, herbal, an
 
 Eat it with white rice and you tiao (fried dough sticks) for dunking. Order the braised tofu and pig intestines on the side if you are adventurous. The soup is usually free-flow — please refill, do not be shy!`,
     funFact: 'Bak Kut Teh is traditionally eaten for breakfast in Malaysia. Eat pork ribs and herbal soup for breakfast? In Malaysia, absolutely normal one.',
-    heroImage: 'https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1771573754093-376c871475a6?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?w=400&q=80',
+      'https://images.unsplash.com/photo-1771573754093-376c871475a6?w=400&q=80',
     ],
     restaurantIds: ['klang-bkt-house', 'kopitiam-cbd'],
     tags: ['soup', 'pork', 'herbal', 'comfort-food', 'chinese-malaysian'],
@@ -154,9 +154,9 @@ The peanut sauce (kuah kacang) is the star. It is thick, slightly sweet, with a 
 
 Kajang in Selangor is famous as the satay capital of Malaysia, and the satay there is genuinely on another level. The ones in Melbourne are more than decent — when you are craving that charcoal smoky flavour, these spots deliver.`,
     funFact: 'Kajang city in Selangor is so famous for satay that people drive from KL just to eat it. There are satay restaurants there with hundreds of seats.',
-    heroImage: 'https://images.unsplash.com/photo-1529563021893-cc83c992d75d?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1744175331258-f4758acce6ca?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1529563021893-cc83c992d75d?w=400&q=80',
+      'https://images.unsplash.com/photo-1744175331258-f4758acce6ca?w=400&q=80',
     ],
     restaurantIds: ['rempah-melbourne', 'mamak-on-swanston', 'aunty-mays'],
     tags: ['bbq', 'skewers', 'peanut-sauce', 'street-food', 'halal'],
@@ -177,9 +177,9 @@ The key ingredient that sets mamak Mee Goreng apart from other versions is the u
 
 Served with half a lime to squeeze over and sometimes with a side of crispy fried shallots. This is the food you eat at 2am when you are with friends after a movie — it always tastes better at that hour for some reason.`,
     funFact: 'Malaysian mamak stalls are open 24 hours and are essentially the social institution of the country — where everyone from all races comes together over food and teh tarik.',
-    heroImage: 'https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1767324672643-c4979362f922?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&q=80',
+      'https://images.unsplash.com/photo-1767324672643-c4979362f922?w=400&q=80',
     ],
     restaurantIds: ['mamak-on-swanston', 'rempah-melbourne'],
     tags: ['noodles', 'mamak', 'spicy', 'fried', 'supper'],
@@ -200,9 +200,9 @@ The chicken must be silky — still slightly gelatinous under the skin, with tha
 
 The chilli sauce for chicken rice is its own thing — not regular sambal, but a bright, garlicky, slightly tangy sauce made from blended fresh chillies, ginger, garlic, and lime juice. Melbourne has a few spots that do this properly and you will be very happy.`,
     funFact: 'While often called "Hainanese," the dish as we know it today was developed by immigrants from Hainan, China, but evolved into something uniquely Singaporean-Malaysian.',
-    heroImage: 'https://images.unsplash.com/photo-1569562211093-4ed0d0758f12?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1787329682500-04fa551dde92?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1569562211093-4ed0d0758f12?w=400&q=80',
+      'https://images.unsplash.com/photo-1787329682500-04fa551dde92?w=400&q=80',
     ],
     restaurantIds: ['kopitiam-cbd', 'klang-bkt-house', 'penang-corner'],
     tags: ['rice', 'chicken', 'comfort-food', 'chinese-malaysian', 'classic'],
@@ -223,9 +223,9 @@ The combination of textures — icy, creamy, wobbly jelly, and the chewy optiona
 
 Some versions add durian pulp on top (Penang style), which elevates it to legendary status for durian lovers. For the uninitiated, start without the durian first.`,
     funFact: 'Cendol is believed to be one of the oldest desserts in Southeast Asia, with references dating back to the 12th century. So you are eating history every bowl.',
-    heroImage: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1565167278026-448b8511cdfb?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&q=80',
+      'https://images.unsplash.com/photo-1565167278026-448b8511cdfb?w=400&q=80',
     ],
     restaurantIds: ['nyonya-kitchen', 'kopitiam-cbd', 'aunty-mays'],
     tags: ['dessert', 'iced', 'coconut', 'pandan', 'vegan'],
@@ -245,9 +245,9 @@ The skill is in the pull — a good teh tarik uncle will pour from shoulder heig
 
 Order it tarik (pulled, with froth), panas (hot), or ais (iced). "Kurang manis" means less sweet — say this if you are watching your sugar. "Pekat" means thick and strong — say this if you need maximum caffeine effect. In Melbourne, a proper teh tarik will immediately make you feel like you are at a mamak in Petaling Jaya.`,
     funFact: 'Skilled teh tarik pullers have been known to participate in competitions where they pull the tea in increasingly dramatic and extreme ways. It is an art form.',
-    heroImage: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1793490325386-39a4d28add10?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80',
+      'https://images.unsplash.com/photo-1793490325386-39a4d28add10?w=400&q=80',
     ],
     restaurantIds: ['mamak-on-swanston', 'kopitiam-cbd', 'rempah-melbourne'],
     tags: ['drinks', 'tea', 'mamak', 'classic', 'hot-drinks'],
@@ -267,9 +267,9 @@ A proper rendang takes 3-4 hours minimum. The result is meat so tender it barely
 
 Best eaten with Nasi Lemak, ketupat (compressed rice), or just plain white rice. Do not forget the extra sambal on the side.`,
     funFact: 'Rendang briefly became internationally famous (or infamous) when a MasterChef judge said the chicken rendang skin was "not crispy enough" — which caused an uproar across Malaysia and Singapore. Rendang is NOT supposed to have crispy skin!',
-    heroImage: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1612870422157-7dac0887af89?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=400&q=80',
+      'https://images.unsplash.com/photo-1612870422157-7dac0887af89?w=400&q=80',
     ],
     restaurantIds: ['aunty-mays', 'rempah-melbourne', 'mamak-on-swanston'],
     tags: ['beef', 'dry-curry', 'raya', 'spicy', 'slow-cooked'],
@@ -290,9 +290,9 @@ The filling must be properly seasoned: the potato soft, the curry powder fragran
 
 There are many variations: sardine, chicken, sweet potato, and even Yam. The classic Old Chang Kee style (from Singapore-Malaysia) with the giant golf-ball sized puffs is what people are nostalgic about. Melbourne bakeries and kopitiams have their own versions that bring back all the childhood memories.`,
     funFact: 'Karipap is so beloved in Malaysia that there are dedicated curry puff chains with hundreds of outlets. The humble pastry has become a full-blown business empire.',
-    heroImage: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1756137948749-84e73141137b?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&q=80',
+      'https://images.unsplash.com/photo-1756137948749-84e73141137b?w=400&q=80',
     ],
     restaurantIds: ['aunty-mays', 'nyonya-kitchen', 'kopitiam-cbd'],
     tags: ['snacks', 'pastry', 'potato', 'baked', 'street-food'],

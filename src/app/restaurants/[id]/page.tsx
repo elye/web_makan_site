@@ -104,12 +104,28 @@ export default function RestaurantPage({ params }: { params: { id: string } }) {
                 🌟 Must Try Here
               </h2>
               <div className="flex flex-wrap gap-2">
-                {restaurant.mustTry.map(item => (
-                  <span key={item} className="bg-chili-600 text-white px-3 py-1.5 rounded-full text-sm font-medium">
-                    {item}
-                  </span>
-                ))}
+                {restaurant.mustTry.map(item => {
+                  const matchedDish = dishes.find(d =>
+                    d.name.toLowerCase() === item.toLowerCase() ||
+                    (d.alternateNames ?? []).some(a => a.toLowerCase() === item.toLowerCase())
+                  )
+                  return matchedDish ? (
+                    <Link
+                      key={item}
+                      href={`/dishes/${matchedDish.id}`}
+                      className="bg-chili-600 hover:bg-chili-700 text-white px-3 py-1.5 rounded-full text-sm font-medium transition-colors inline-flex items-center gap-1 group"
+                    >
+                      {item}
+                      <span className="opacity-60 group-hover:opacity-100 transition-opacity text-xs">↗</span>
+                    </Link>
+                  ) : (
+                    <span key={item} className="bg-chili-100 text-chili-800 px-3 py-1.5 rounded-full text-sm font-medium">
+                      {item}
+                    </span>
+                  )
+                })}
               </div>
+              <p className="text-xs text-chili-500 mt-3">Tap a dish to learn more about it</p>
             </div>
 
             {/* Atmosphere + Parking */}
