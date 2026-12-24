@@ -1,5 +1,5 @@
 export type PriceRange = '$' | '$$' | '$$$'
-export type Suburb = 'cbd' | 'richmond' | 'fitzroy' | 'footscray' | 'box-hill' | 'glen-waverley' | 'springvale' | 'clayton' | 'flemington' | 'carlton' | 'north-melbourne' | 'south-melbourne' | 'hawthorn' | 'brunswick' | 'mitcham' | 'ferntree-gully' | 'nunawading' | 'mount-waverley' | 'dingley-village'
+export type Suburb = 'cbd' | 'richmond' | 'fitzroy' | 'footscray' | 'box-hill' | 'glen-waverley' | 'springvale' | 'clayton' | 'flemington' | 'carlton' | 'north-melbourne' | 'south-melbourne' | 'hawthorn' | 'brunswick' | 'mitcham' | 'ferntree-gully' | 'nunawading' | 'mount-waverley' | 'dingley-village' | 'balwyn' | 'chadstone'
 
 export interface OpeningHours {
   days: string
@@ -570,6 +570,116 @@ Delivery, dine-in, and takeaway all available. Vegetarian options on the menu. A
     parkingInfo: 'Glen Waverley train station directly adjacent. The Glen shopping centre parking 5 minutes walk.',
     featured: false,
   },
+  {
+    id: 'lulus-hawker-cbd',
+    name: "Lulu's Malaysian Hawker",
+    suburb: 'cbd',
+    address: '27-31 Hardware Lane, Melbourne VIC 3000',
+    coords: { lat: -37.8143, lng: 144.9607 },
+    priceRange: '$$',
+    isHalal: false,
+    hasVegetarianOptions: true,
+    phone: '0401 263 939',
+    heroImage: 'https://images.unsplash.com/photo-1791408842505-0e14eb77f5d8?w=800&q=80',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1791408842505-0e14eb77f5d8?w=400&q=80',
+    ],
+    description: `Lulu's Malaysian Hawker is on Hardware Lane — Melbourne's famous laneway of outdoor restaurants — bringing authentic Malaysian street food to one of the city's most lively dining strips. The focus is char kway teow and hawker-style Malaysian dishes, served in an outdoor laneway setting that actually captures the open-air feel of a real hawker centre.
+
+Vegetarian and vegan options available alongside the meat dishes. Outdoor seating on the lane, dine-in, takeaway, and delivery. Wheelchair accessible.`,
+    mustTry: ['Char Kway Teow', 'Nasi Lemak', 'Laksa', 'Malaysian Small Plates'],
+    dishIds: ['char-kway-teow', 'nasi-lemak', 'laksa', 'mee-goreng-mamak'],
+    openingHours: [
+      { days: 'Mon–Sun', hours: '11:00am – 9:30pm' },
+    ],
+    tags: ['cbd', 'hardware-lane', 'char-kway-teow', 'outdoor-dining', 'hawker-style', 'laneway'],
+    atmosphere: 'Outdoor laneway dining on Hardware Lane — al fresco, lively CBD atmosphere, hawker centre feel.',
+    parkingInfo: 'Closest car parks on Bourke St and Melbourne Central. City trams on Bourke St and Collins St.',
+    featured: true,
+  },
+  {
+    id: 'lulus-hawker-chadstone',
+    name: "Lulu's Malaysian Hawker Chadstone",
+    suburb: 'chadstone',
+    address: 'Chadstone Shopping Centre, 1341 Dandenong Rd, Chadstone VIC 3148',
+    coords: { lat: -37.8882, lng: 145.0810 },
+    priceRange: '$$',
+    isHalal: false,
+    hasVegetarianOptions: true,
+    heroImage: 'https://images.unsplash.com/photo-1791408842505-0e14eb77f5d8?w=800&q=80',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1791408842505-0e14eb77f5d8?w=400&q=80',
+    ],
+    description: `The Chadstone branch of Lulu's Malaysian Hawker, inside Australia's largest shopping centre. Same char kway teow and Malaysian hawker favourites as the Hardware Lane original, now accessible to Melbourne's south-east.
+
+Note: This location is newly opened and details including exact unit number and confirmed hours should be verified directly with the restaurant or Chadstone Shopping Centre.`,
+    mustTry: ['Char Kway Teow', 'Nasi Lemak', 'Laksa'],
+    dishIds: ['char-kway-teow', 'nasi-lemak', 'laksa'],
+    openingHours: [
+      { days: 'Mon–Wed, Fri', hours: '10:00am – 9:00pm' },
+      { days: 'Thu', hours: '10:00am – 10:00pm' },
+      { days: 'Sat', hours: '9:00am – 9:00pm' },
+      { days: 'Sun', hours: '10:00am – 7:00pm' },
+    ],
+    tags: ['chadstone', 'shopping-centre', 'char-kway-teow', 'hawker-style', 'south-east'],
+    atmosphere: 'Shopping centre food court — Chadstone\'s Malaysia-style hawker dining.',
+    parkingInfo: 'Large free parking at Chadstone Shopping Centre. 605/606 bus from Oakleigh station.',
+    featured: false,
+  },
+  {
+    id: 'kakilang-cbd',
+    name: 'Kakilang CBD',
+    suburb: 'cbd',
+    address: '190 Bourke St, Melbourne VIC 3000',
+    coords: { lat: -37.8130, lng: 144.9681 },
+    priceRange: '$$',
+    isHalal: false,
+    hasVegetarianOptions: true,
+    phone: '0421 906 988',
+    heroImage: 'https://images.unsplash.com/photo-1791408842505-0e14eb77f5d8?w=800&q=80',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1791408842505-0e14eb77f5d8?w=400&q=80',
+    ],
+    description: `Kakilang (meaning "fellow countryman" in Malay — the warm greeting Malaysians give each other abroad) is a CBD specialist dedicated to Char Koay Teow, the iconic Penang flat rice noodle dish that is arguably Malaysia's greatest street food export.
+
+The menu centres on CKT done properly — wok hei, prawns, cockles, lap cheong, bean sprouts, egg — with the full range of Penang hawker accompaniments. Private dining room available for groups. Delivery, dine-in, and takeaway, plus catering. Follow them on Instagram: @kakilangckt`,
+    mustTry: ['Char Koay Teow', 'Nasi Lemak', 'Malaysian Hawker Dishes'],
+    dishIds: ['char-kway-teow', 'nasi-lemak', 'laksa', 'mee-goreng-mamak'],
+    openingHours: [
+      { days: 'Mon–Sun', hours: '11:00am – 9:00pm' },
+    ],
+    tags: ['cbd', 'char-kway-teow', 'specialist', 'penang', 'private-dining', 'kakilang'],
+    atmosphere: 'Modern CBD Malaysian — private dining available, full service, Bourke St location.',
+    parkingInfo: 'Wilson parking on Bourke St. Melbourne Central and QV car parks nearby. Trams on Bourke St.',
+    featured: true,
+  },
+  {
+    id: 'kakilang-balwyn',
+    name: 'Kakilang Balwyn',
+    suburb: 'balwyn',
+    address: '6/190 Belmore Rd, Balwyn VIC 3103',
+    coords: { lat: -37.8109, lng: 145.0864 },
+    priceRange: '$$',
+    isHalal: false,
+    hasVegetarianOptions: true,
+    phone: '0434 688 221',
+    heroImage: 'https://images.unsplash.com/photo-1791408842505-0e14eb77f5d8?w=800&q=80',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1791408842505-0e14eb77f5d8?w=400&q=80',
+    ],
+    description: `The Balwyn branch of Kakilang, bringing proper Penang-style Char Koay Teow to Melbourne's inner east. Same dedication to the classic CKT — the wok is screaming hot, the cockles are fresh, and the lap cheong adds that essential sweet-savoury depth.
+
+Dine-in, takeaway, and delivery. Vegetarian options available. A welcome Malaysian option for Balwyn, Kew, and Surrey Hills residents.`,
+    mustTry: ['Char Koay Teow', 'Nasi Lemak', 'Malaysian Hawker Dishes'],
+    dishIds: ['char-kway-teow', 'nasi-lemak', 'laksa'],
+    openingHours: [
+      { days: 'Mon–Sun', hours: '11:00am – 9:00pm' },
+    ],
+    tags: ['balwyn', 'inner-east', 'char-kway-teow', 'specialist', 'penang', 'kakilang'],
+    atmosphere: 'Casual suburban Malaysian — relaxed, good for locals, dine-in and takeaway.',
+    parkingInfo: 'Street parking on Belmore Rd. Tram on Whitehorse Rd nearby (Route 109).',
+    featured: false,
+  },
 ]
 
 export const suburbLabels: Record<Suburb, string> = {
@@ -592,6 +702,8 @@ export const suburbLabels: Record<Suburb, string> = {
   'nunawading': 'Nunawading',
   'mount-waverley': 'Mount Waverley',
   'dingley-village': 'Dingley Village',
+  'balwyn': 'Balwyn',
+  'chadstone': 'Chadstone',
 }
 
 export const priceRangeLabel: Record<PriceRange, string> = {
