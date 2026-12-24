@@ -24,37 +24,43 @@ function getLeaflet() {
   return L
 }
 
-function makeRestaurantIcon(leaflet: typeof import('leaflet'), selected = false) {
+function makePinIcon(leaflet: typeof import('leaflet'), selected = false) {
+  const size = selected ? 44 : 36
+  const border = selected ? 4 : 3
+  const bg = selected ? '#c80d0d' : '#ed1515'
+  const fontSize = selected ? 16 : 13
+  const shadow = selected ? '0 4px 16px rgba(0,0,0,0.5)' : '0 2px 8px rgba(0,0,0,0.3)'
   return leaflet.divIcon({
-    html: `<div style="
-      width:${selected ? 44 : 36}px;height:${selected ? 44 : 36}px;
-      background:${selected ? '#c80d0d' : '#ed1515'};
-      border:${selected ? '4px' : '3px'} solid white;
-      border-radius:50% 50% 50% 0;
-      transform:rotate(-45deg);
-      box-shadow:0 ${selected ? 4 : 2}px ${selected ? 16 : 8}px rgba(0,0,0,${selected ? 0.5 : 0.3});
-      display:flex;align-items:center;justify-content:center;
-    "><span style="transform:rotate(45deg);font-size:${selected ? 16 : 13}px">🍜</span></div>`,
-    iconSize: [selected ? 44 : 36, selected ? 44 : 36],
-    iconAnchor: [selected ? 22 : 18, selected ? 44 : 36],
-    popupAnchor: [0, -40],
+    html: `<div style="width:${size}px;height:${size}px;background:${bg};border:${border}px solid white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:${shadow};display:flex;align-items:center;justify-content:center;"><span style="transform:rotate(45deg);font-size:${fontSize}px">🍜</span></div>`,
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size],
+    popupAnchor: [0, -(size + 4)],
     className: '',
   })
 }
 
 function makeUserIcon(leaflet: typeof import('leaflet')) {
   return leaflet.divIcon({
-    html: `<div style="
-      width:18px;height:18px;
-      background:#3b82f6;
-      border:3px solid white;
-      border-radius:50%;
-      box-shadow:0 0 0 4px rgba(59,130,246,0.25);
-    "></div>`,
-    iconSize: [18, 18],
-    iconAnchor: [9, 9],
+    html: `<div style="width:16px;height:16px;background:#3b82f6;border:3px solid white;border-radius:50%;box-shadow:0 0 0 4px rgba(59,130,246,0.25);"></div>`,
+    iconSize: [16, 16],
+    iconAnchor: [8, 8],
     className: '',
   })
+}
+
+function popupHtml(r: Restaurant) {
+  const halal = r.isHalal
+    ? `<span style="background:#dcfce7;color:#166534;font-size:11px;padding:2px 7px;border-radius:999px;font-weight:600;">✓ Halal</span>`
+    : ''
+  return `<div style="font-family:Inter,system-ui,sans-serif;min-width:190px;">
+    <div style="font-weight:700;font-size:14px;color:#3d2314;margin-bottom:2px;">${r.name}</div>
+    <div style="font-size:11px;color:#9ca3af;margin-bottom:8px;">${r.address}</div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;">
+      <span style="background:#f3f4f6;color:#374151;font-size:11px;padding:2px 7px;border-radius:999px;font-weight:600;">${r.priceRange}</span>
+      ${halal}
+    </div>
+    <a href="/restaurants/${r.id}" style="display:block;text-align:center;background:#ed1515;color:white;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:600;text-decoration:none;">View Restaurant →</a>
+  </div>`
 }
 
 function distanceKm(lat1: number, lng1: number, lat2: number, lng2: number) {
@@ -66,7 +72,6 @@ function distanceKm(lat1: number, lng1: number, lat2: number, lng2: number) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
 }
 
-// Melbourne suburb centroids for the location search
 const SUBURB_CENTROIDS: Record<string, [number, number]> = {
   'melbourne cbd': [-37.8136, 144.9631],
   'cbd': [-37.8136, 144.9631],
@@ -92,6 +97,8 @@ export function FullMap({ restaurants }: Props) {
   const markersRef = useRef<Map<string, import('leaflet').Marker>>(new Map())
   const userMarkerRef = useRef<import('leaflet').Marker | null>(null)
   const userCircleRef = useRef<import('leaflet').Circle | null>(null)
+  // Track whether the map DOM has been fully measured
+  const mapReadyRef = useRef(false)
 
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null)
@@ -102,54 +109,92 @@ export function FullMap({ restaurants }: Props) {
   const [filterNearby, setFilterNearby] = useState(false)
   const [halalOnly, setHalalOnly] = useState(false)
 
-  // Filtered restaurants
   const displayed = restaurants.filter(r => {
     if (halalOnly && !r.isHalal) return false
     if (filterNearby && userLocation) {
-      const d = distanceKm(userLocation[0], userLocation[1], r.coords.lat, r.coords.lng)
-      return d <= radiusKm
+      return distanceKm(userLocation[0], userLocation[1], r.coords.lat, r.coords.lng) <= radiusKm
     }
     return true
   })
 
   const selectedRestaurant = displayed.find(r => r.id === selectedId) ?? null
 
-  // Initialise map once
+  // Single effect: init map + add all pins inside the RAF so size is known
   useEffect(() => {
     const leaflet = getLeaflet()
     if (!leaflet || !containerRef.current || mapRef.current) return
 
     const map = leaflet.map(containerRef.current, {
       center: [-37.8136, 144.9631],
-      zoom: 12,
+      zoom: 11,
       zoomControl: true,
       scrollWheelZoom: true,
     })
     mapRef.current = map
 
-    leaflet.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    leaflet.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Tiles courtesy of <a href="https://hot.openstreetmap.org/">HOT</a>',
       maxZoom: 19,
     }).addTo(map)
 
     map.on('click', () => setSelectedId(null))
 
-    // Remeasure then fit all restaurant bounds
+    // After React paints: measure size, add all pins, fit bounds
     requestAnimationFrame(() => {
       map.invalidateSize()
-      // Will be fitted once markers sync effect runs
+      mapReadyRef.current = true
+
+      restaurants.forEach(r => {
+        if (markersRef.current.has(r.id)) return
+        const marker = leaflet.marker([r.coords.lat, r.coords.lng], {
+          icon: makePinIcon(leaflet, false),
+        })
+          .bindPopup(popupHtml(r), { maxWidth: 240 })
+          .addTo(map)
+          .on('click', (e) => {
+            e.originalEvent.stopPropagation()
+            setSelectedId(r.id)
+          })
+        markersRef.current.set(r.id, marker)
+      })
+
+      if (restaurants.length > 0) {
+        const bounds = leaflet.latLngBounds(restaurants.map(r => [r.coords.lat, r.coords.lng]))
+        map.fitBounds(bounds, { padding: [60, 60], maxZoom: 13 })
+      }
     })
 
-    return () => { map.remove(); mapRef.current = null }
-  }, [])
+    return () => {
+      map.remove()
+      mapRef.current = null
+      mapReadyRef.current = false
+      markersRef.current.clear()
+    }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Sync markers whenever displayed list changes
+  // Update marker icons when selection changes, open popup
+  useEffect(() => {
+    const leaflet = getLeaflet()
+    if (!leaflet || !mapReadyRef.current) return
+    markersRef.current.forEach((marker, id) => {
+      marker.setIcon(makePinIcon(leaflet, id === selectedId))
+      if (id === selectedId) {
+        marker.openPopup()
+        mapRef.current?.panTo(marker.getLatLng(), { animate: true, duration: 0.4 })
+      }
+    })
+    if (!selectedId) {
+      mapRef.current?.closePopup()
+    }
+  }, [selectedId])
+
+  // Sync markers when filter changes (add/remove pins)
   useEffect(() => {
     const leaflet = getLeaflet()
     const map = mapRef.current
-    if (!leaflet || !map) return
+    if (!leaflet || !map || !mapReadyRef.current) return
 
-    // Remove stale markers
+    // Remove pins not in displayed
     markersRef.current.forEach((marker, id) => {
       if (!displayed.find(r => r.id === id)) {
         marker.remove()
@@ -157,37 +202,28 @@ export function FullMap({ restaurants }: Props) {
       }
     })
 
-    // Add new markers
+    // Add pins newly in displayed
     displayed.forEach(r => {
       if (markersRef.current.has(r.id)) return
-      const icon = makeRestaurantIcon(leaflet, r.id === selectedId)
-      const marker = leaflet.marker([r.coords.lat, r.coords.lng], { icon })
+      const marker = leaflet.marker([r.coords.lat, r.coords.lng], {
+        icon: makePinIcon(leaflet, r.id === selectedId),
+      })
+        .bindPopup(popupHtml(r), { maxWidth: 240 })
         .addTo(map)
         .on('click', (e) => {
           e.originalEvent.stopPropagation()
           setSelectedId(r.id)
-          map.panTo([r.coords.lat, r.coords.lng], { animate: true, duration: 0.4 })
         })
       markersRef.current.set(r.id, marker)
     })
 
-    // Fit bounds
     if (displayed.length > 0) {
       const bounds = leaflet.latLngBounds(displayed.map(r => [r.coords.lat, r.coords.lng]))
-      map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 })
+      map.fitBounds(bounds, { padding: [60, 60], maxZoom: 13 })
     }
-  }, [displayed.map(r => r.id).join(',')]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [halalOnly, filterNearby, radiusKm]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Update selected marker icon
-  useEffect(() => {
-    const leaflet = getLeaflet()
-    if (!leaflet) return
-    markersRef.current.forEach((marker, id) => {
-      marker.setIcon(makeRestaurantIcon(leaflet, id === selectedId))
-    })
-  }, [selectedId])
-
-  // Update user marker
+  // User location marker + radius circle
   useEffect(() => {
     const leaflet = getLeaflet()
     const map = mapRef.current
@@ -227,7 +263,7 @@ export function FullMap({ restaurants }: Props) {
         setLocationLoading(false)
         mapRef.current?.flyTo(coords, 13, { animate: true, duration: 1 })
       },
-      (err) => {
+      () => {
         setLocationError('Could not get your location. Allow location access lah!')
         setLocationLoading(false)
       }
@@ -238,7 +274,6 @@ export function FullMap({ restaurants }: Props) {
     e.preventDefault()
     const q = locationSearch.trim().toLowerCase()
     if (!q) return
-
     const match = Object.entries(SUBURB_CENTROIDS).find(([key]) => key.includes(q) || q.includes(key))
     if (match) {
       const coords: [number, number] = match[1]
@@ -246,6 +281,7 @@ export function FullMap({ restaurants }: Props) {
       setFilterNearby(true)
       mapRef.current?.flyTo(coords, 14, { animate: true, duration: 0.8 })
       setLocationSearch('')
+      setLocationError(null)
     } else {
       setLocationError(`Can't find "${locationSearch}" — try a Melbourne suburb name`)
     }
@@ -254,10 +290,9 @@ export function FullMap({ restaurants }: Props) {
   return (
     <div className="flex flex-col lg:flex-row gap-0" style={{ height: '100%', minHeight: '500px' }}>
       {/* Sidebar */}
-      <div className="lg:w-80 xl:w-96 flex-shrink-0 bg-white border-r border-gray-100 flex flex-col overflow-hidden">
-        {/* Controls */}
+      <div className="lg:w-72 xl:w-80 flex-shrink-0 bg-white border-r border-gray-100 flex flex-col overflow-hidden">
         <div className="p-4 border-b border-gray-100 space-y-3">
-          {/* Location search */}
+          {/* Suburb search */}
           <form onSubmit={handleLocationSearch} className="flex gap-2">
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
@@ -265,7 +300,7 @@ export function FullMap({ restaurants }: Props) {
                 type="text"
                 value={locationSearch}
                 onChange={e => { setLocationSearch(e.target.value); setLocationError(null) }}
-                placeholder="Search suburb (e.g. Richmond)"
+                placeholder="Search suburb (e.g. Fitzroy)"
                 className="w-full pl-9 pr-3 py-2.5 text-sm rounded-xl border border-gray-200 focus:outline-none focus:border-chili-400 bg-gray-50"
               />
             </div>
@@ -274,7 +309,7 @@ export function FullMap({ restaurants }: Props) {
             </button>
           </form>
 
-          {/* Near Me button */}
+          {/* Near Me */}
           <button
             onClick={requestUserLocation}
             disabled={locationLoading}
@@ -285,67 +320,50 @@ export function FullMap({ restaurants }: Props) {
             }`}
           >
             <Navigation className={`w-4 h-4 ${locationLoading ? 'animate-spin' : ''}`} />
-            {locationLoading ? 'Getting location…' : userLocation && filterNearby ? 'Showing nearby' : 'Near Me'}
+            {locationLoading ? 'Getting location…' : userLocation && filterNearby ? '📍 Showing nearby' : 'Near Me'}
           </button>
 
           {locationError && (
             <p className="text-xs text-chili-600 bg-chili-50 rounded-lg px-3 py-2">{locationError}</p>
           )}
 
-          {/* Radius + filters */}
+          {/* Radius slider */}
           {userLocation && (
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-semibold text-gray-600">Radius: {radiusKm} km</label>
-                <button
-                  onClick={() => { setFilterNearby(false); setUserLocation(null) }}
-                  className="text-xs text-gray-400 hover:text-chili-600 flex items-center gap-1"
-                >
+                <span className="text-xs font-semibold text-gray-600">Radius: {radiusKm} km</span>
+                <button onClick={() => { setFilterNearby(false); setUserLocation(null) }}
+                  className="text-xs text-gray-400 hover:text-chili-600 flex items-center gap-0.5">
                   <X className="w-3 h-3" /> Clear
                 </button>
               </div>
-              <input
-                type="range" min={1} max={20} step={1} value={radiusKm}
+              <input type="range" min={1} max={20} step={1} value={radiusKm}
                 onChange={e => setRadiusKm(Number(e.target.value))}
-                className="w-full accent-chili-600"
-              />
-              <div className="flex justify-between text-xs text-gray-400">
-                <span>1 km</span><span>20 km</span>
-              </div>
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={filterNearby}
-                  onChange={e => setFilterNearby(e.target.checked)}
-                  className="w-4 h-4 accent-chili-600"
-                />
-                <span className="text-sm text-gray-700">Only show within radius</span>
+                className="w-full accent-chili-600" />
+              <label className="flex items-center gap-2 cursor-pointer pt-1">
+                <input type="checkbox" checked={filterNearby} onChange={e => setFilterNearby(e.target.checked)} className="w-4 h-4 accent-chili-600" />
+                <span className="text-xs text-gray-700">Only show within radius</span>
               </label>
             </div>
           )}
 
-          {/* Halal filter */}
+          {/* Halal */}
           <label className="flex items-center gap-2 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={halalOnly}
-              onChange={e => setHalalOnly(e.target.checked)}
-              className="w-4 h-4 accent-chili-600"
-            />
+            <input type="checkbox" checked={halalOnly} onChange={e => setHalalOnly(e.target.checked)} className="w-4 h-4 accent-chili-600" />
             <span className="text-sm text-gray-700">✓ Halal only</span>
           </label>
 
-          <div className="text-xs text-gray-400 pt-1">
-            Showing <span className="font-semibold text-kopi">{displayed.length}</span> of {restaurants.length} restaurants
-          </div>
+          <p className="text-xs text-gray-400">
+            <span className="font-semibold text-kopi">{displayed.length}</span> of {restaurants.length} restaurants shown
+          </p>
         </div>
 
-        {/* Restaurant list */}
-        <div className="flex-1 overflow-y-auto">
+        {/* List */}
+        <div className="flex-1 overflow-y-auto divide-y divide-gray-50">
           {displayed.length === 0 ? (
-            <div className="text-center py-12 px-4">
+            <div className="text-center py-10 px-4">
               <div className="text-3xl mb-2">🗺️</div>
-              <p className="text-sm text-gray-500">No restaurants in this area lah. Try increasing the radius.</p>
+              <p className="text-sm text-gray-500">No restaurants here lah. Try widening the radius.</p>
             </div>
           ) : (
             displayed.map(r => {
@@ -353,39 +371,26 @@ export function FullMap({ restaurants }: Props) {
                 ? distanceKm(userLocation[0], userLocation[1], r.coords.lat, r.coords.lng)
                 : null
               const isSelected = r.id === selectedId
-
               return (
-                <button
-                  key={r.id}
-                  onClick={() => {
-                    setSelectedId(r.id)
-                    mapRef.current?.panTo([r.coords.lat, r.coords.lng], { animate: true, duration: 0.4 })
-                  }}
-                  className={`w-full text-left px-4 py-3 border-b border-gray-50 transition-colors ${
-                    isSelected ? 'bg-chili-50 border-l-2 border-l-chili-600' : 'hover:bg-gray-50'
-                  }`}
+                <button key={r.id}
+                  onClick={() => setSelectedId(isSelected ? null : r.id)}
+                  className={`w-full text-left px-4 py-3 transition-colors ${isSelected ? 'bg-chili-50 border-l-2 border-l-chili-500' : 'hover:bg-gray-50'}`}
                 >
-                  <div className="flex items-start gap-3">
-                    <div className="text-xl mt-0.5">🍜</div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-lg flex-shrink-0">🍜</span>
                     <div className="flex-1 min-w-0">
-                      <div className={`text-sm font-semibold truncate ${isSelected ? 'text-chili-700' : 'text-kopi'}`}>
-                        {r.name}
-                      </div>
-                      <div className="text-xs text-gray-500 flex items-center gap-1 mt-0.5">
+                      <div className={`text-sm font-semibold truncate ${isSelected ? 'text-chili-700' : 'text-kopi'}`}>{r.name}</div>
+                      <div className="text-xs text-gray-400 flex items-center gap-1 mt-0.5">
                         <MapPin className="w-3 h-3 flex-shrink-0" />
                         <span className="truncate">{suburbLabels[r.suburb]}</span>
-                        {dist !== null && (
-                          <span className="text-blue-500 font-medium flex-shrink-0">· {dist.toFixed(1)} km</span>
-                        )}
+                        {dist !== null && <span className="text-blue-500 font-medium flex-shrink-0">· {dist.toFixed(1)} km</span>}
                       </div>
-                      <div className="flex items-center gap-2 mt-1">
+                      <div className="flex items-center gap-1.5 mt-1">
                         <span className="text-xs text-gray-400">{r.priceRange}</span>
-                        {r.isHalal && (
-                          <span className="text-xs bg-pandan-100 text-pandan-700 px-1.5 py-0.5 rounded-full">Halal</span>
-                        )}
+                        {r.isHalal && <span className="text-xs bg-pandan-100 text-pandan-700 px-1.5 py-0.5 rounded-full">Halal</span>}
                       </div>
                     </div>
-                    <ChevronRight className={`w-4 h-4 flex-shrink-0 mt-1 ${isSelected ? 'text-chili-600' : 'text-gray-300'}`} />
+                    <ChevronRight className={`w-4 h-4 flex-shrink-0 ${isSelected ? 'text-chili-500' : 'text-gray-200'}`} />
                   </div>
                 </button>
               )
@@ -393,35 +398,29 @@ export function FullMap({ restaurants }: Props) {
           )}
         </div>
 
-        {/* Selected restaurant panel */}
+        {/* Selected panel */}
         {selectedRestaurant && (
-          <div className="border-t border-gray-200 p-4 bg-white shadow-[0_-4px_12px_rgba(0,0,0,0.08)]">
-            <div className="flex items-start justify-between mb-2">
-              <div>
-                <div className="font-bold text-kopi text-sm">{selectedRestaurant.name}</div>
-                <div className="text-xs text-gray-500">{selectedRestaurant.address}</div>
-              </div>
-              <button onClick={() => setSelectedId(null)} className="text-gray-400 hover:text-gray-600 p-1">
+          <div className="border-t border-gray-200 p-4 bg-white shadow-[0_-4px_12px_rgba(0,0,0,0.07)]">
+            <div className="flex justify-between items-start mb-1">
+              <div className="font-bold text-kopi text-sm">{selectedRestaurant.name}</div>
+              <button onClick={() => setSelectedId(null)} className="text-gray-300 hover:text-gray-500 p-0.5">
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="flex gap-2 text-xs mb-3">
-              {selectedRestaurant.isHalal && (
-                <span className="bg-pandan-100 text-pandan-700 px-2 py-0.5 rounded-full font-medium">✓ Halal</span>
-              )}
-              <span className="bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full font-medium">{selectedRestaurant.priceRange}</span>
+            <div className="text-xs text-gray-400 mb-3">{selectedRestaurant.address}</div>
+            <div className="flex gap-2 mb-3">
+              {selectedRestaurant.isHalal && <span className="text-xs bg-pandan-100 text-pandan-700 px-2 py-0.5 rounded-full font-medium">✓ Halal</span>}
+              <span className="text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full font-medium">{selectedRestaurant.priceRange}</span>
             </div>
-            <Link
-              href={`/restaurants/${selectedRestaurant.id}`}
-              className="block w-full text-center bg-chili-600 hover:bg-chili-700 text-white py-2.5 rounded-xl text-sm font-semibold transition-colors"
-            >
+            <Link href={`/restaurants/${selectedRestaurant.id}`}
+              className="block w-full text-center bg-chili-600 hover:bg-chili-700 text-white py-2.5 rounded-xl text-sm font-semibold transition-colors">
               View Full Details →
             </Link>
           </div>
         )}
       </div>
 
-      {/* Map — explicit height so Leaflet can measure it on init */}
+      {/* Map canvas */}
       <div ref={containerRef} style={{ flex: 1, minHeight: '400px' }} />
     </div>
   )
