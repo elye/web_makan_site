@@ -47,9 +47,9 @@ export const restaurants: Restaurant[] = [
     hasVegetarianOptions: true,
     phone: '(03) 9670 3137',
     website: 'https://www.mamak.com.au',
-    heroImage: 'http://mamak.com.au/images/content/_hero/home_dining_room_full.jpg',
+    heroImage: '/restaurants/mamak.jpg',
     galleryImages: [
-      'http://mamak.com.au/images/content/_hero/356/home_-roti_flipper.jpg',
+      '/restaurants/mamak-roti.jpg',
     ],
     description: `Mamak is an award-winning Malaysian restaurant on Lonsdale Street, bringing the energy of Kuala Lumpur's roadside mamak stalls to Melbourne CBD. Named after the Indian-Muslim traders who set up these iconic street food stalls across Malaysia, Mamak has become one of Melbourne's most loved Malaysian institutions.
 
@@ -79,9 +79,9 @@ The roti canai is stretched and flipped fresh to order right in front of you —
     hasVegetarianOptions: true,
     phone: '(03) 9372 6383',
     website: 'https://www.laksaking.com.au',
-    heroImage: 'https://www.laksaking.com.au/wp-content/uploads/Laksa-King-Kitchen-2-2-Curry-Laksa-083_HR-1-600x400.webp',
+    heroImage: '/restaurants/laksa-king-flemington.webp',
     galleryImages: [
-      'https://www.laksaking.com.au/wp-content/uploads/Laksa-King-Kitchen-2-2-Curry-Laksa-109_HR-600x400.webp',
+      '/restaurants/laksa-king-flemington-2.webp',
     ],
     description: `Laksa King is a Melbourne institution. Founded in 1998 by Esmond Wong, this Flemington stalwart has been serving what many consider the best laksa in Melbourne for over 25 years. The cult following is real — peak times see queues out the door, and regulars plan their weeks around it.
 
@@ -110,9 +110,9 @@ The signature curry laksa has a rich, aromatic coconut broth built on a housemad
     isHalal: false,
     hasVegetarianOptions: true,
     website: 'https://www.rotibar.com.au',
-    heroImage: 'https://rotibar.com.au/wp-content/uploads/2026/07/29.png',
+    heroImage: '/restaurants/roti-bar.jpg',
     galleryImages: [
-      'https://rotibar.com.au/wp-content/uploads/2026/07/30.png',
+      '/restaurants/roti-bar-2.jpg',
     ],
     description: `Roti Bar on Little Collins Street brings genuine Malaysian hawker cooking to the Melbourne CBD. Head chef Ray trained in Malaysia and brings that authenticity to every dish — the roti canai is hand-stretched fresh daily, the char kuey teow comes with that essential wok hei, and the curry laksa is built from a housemade paste.
 
@@ -139,9 +139,9 @@ Rated 4.5 stars from over 2,600 Google reviews, Roti Bar has quietly become one 
     isHalal: false,
     hasVegetarianOptions: true,
     website: 'https://www.kantan.com.au',
-    heroImage: 'https://static.wixstatic.com/media/cf3356_43aaf4fbfa48451fa1d59dc3f76d7485~mv2.jpg/v1/crop/x_0,y_40,w_2683,h_2683/fill/w_800,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/kantan%20outside_edited.jpg',
+    heroImage: '/restaurants/kantan.jpg',
     galleryImages: [
-      'https://static.wixstatic.com/media/cf3356_43aaf4fbfa48451fa1d59dc3f76d7485~mv2.jpg/v1/crop/x_0,y_40,w_2683,h_2683/fill/w_400,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/kantan%20outside_edited.jpg',
+      '/restaurants/kantan.jpg',
     ],
     description: `Kantan (meaning "easy" or "simple" in Malay) is a thoughtful Malaysian restaurant tucked into a quiet Fitzroy street, run by Hisham who focuses on regional Malaysian cuisine with an emphasis on the east coast flavours that rarely make it into Australian restaurants.
 
@@ -169,9 +169,9 @@ The menu goes beyond the standard favourites — Nasi Kerabu (blue rice salad), 
     hasVegetarianOptions: true,
     phone: '(03) 9329 1762',
     website: 'https://www.klbungaraya.com.au',
-    heroImage: 'https://klbungaraya.com.au/images/dish3.jpg',
+    heroImage: '/restaurants/kl-bunga-raya.jpg',
     galleryImages: [
-      'https://klbungaraya.com.au/images/dish1.jpg',
+      '/restaurants/kl-bunga-raya-2.jpg',
     ],
     description: `KL Bunga Raya (Kuala Lumpur Hibiscus) brings Malaysian hawker-style and home-kitchen cooking to North Melbourne's vibrant Errol Street dining strip. The name pays homage to Malaysia's national flower, and the food honours the full breadth of Malaysian cuisine — from Chinese Malaysian dishes to Malay classics.
 
@@ -198,9 +198,9 @@ The menu spans Nasi Lemak with Beef Rendang, Roast Duck Laksa, Salted Egg Yolk C
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '(03) 9348 4900',
-    heroImage: 'https://images.unsplash.com/photo-1770966485209-e20d97337f1a?w=800&q=80',
+    heroImage: '/restaurants/nasi-lemak-house.jpg',
     galleryImages: [
-      'https://images.unsplash.com/photo-1770966485209-e20d97337f1a?w=400&q=80',
+      '/restaurants/lemak-boy.jpg',
     ],
     description: `Carlton's original Malaysian canteen, Nasi Lemak House has been feeding students, locals, and homesick Malaysians since 2008. Right near Melbourne University, it has become the kind of place where Malaysian students make a beeline on their first week in Melbourne.
 
@@ -226,7 +226,7 @@ Unpretentious, affordable, and consistent — the nasi lemak comes with a proper
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '0414 524 981',
-    heroImage: 'https://images.unsplash.com/photo-1555126634-323283e090fa?w=800&q=80',
+    heroImage: '/restaurants/laksa-house-118.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&q=80',
     ],
@@ -253,7 +253,7 @@ Delivery and takeaway available. Good for a solo lunch or quick dinner before a 
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '(03) 9690 0536',
-    heroImage: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=800&q=80',
+    heroImage: '/restaurants/penang-road.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&q=80',
     ],
@@ -280,7 +280,7 @@ Small plates and sharing dishes alongside mains make it great for groups. Delive
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '(03) 9819 2888',
-    heroImage: 'https://images.unsplash.com/photo-1555126634-323283e090fa?w=800&q=80',
+    heroImage: '/restaurants/laksa-house-118.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&q=80',
     ],
@@ -307,7 +307,7 @@ Vegetarian options available. Delivery through major platforms. A reliable local
     isHalal: true,
     hasVegetarianOptions: true,
     phone: '(03) 9372 0387',
-    heroImage: 'https://images.unsplash.com/photo-1787561582373-db063805fd11?w=800&q=80',
+    heroImage: '/restaurants/nasi-kandar-brunswick.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1787561582373-db063805fd11?w=400&q=80',
     ],
@@ -335,9 +335,9 @@ Halal certified, counter service, budget friendly, and open from breakfast throu
     hasVegetarianOptions: true,
     phone: '(03) 8555 0755',
     website: 'https://www.laksaking.com.au',
-    heroImage: 'https://www.laksaking.com.au/wp-content/uploads/Laksa-King-Kitchen-2-1-Noodle-Rice-060_HR-600x400.webp',
+    heroImage: '/restaurants/laksa-king-glen-waverley.webp',
     galleryImages: [
-      'https://www.laksaking.com.au/wp-content/uploads/Laksa-King-Kitchen-1-2-Bigger-Plates-068_HR-600x400.webp',
+      '/restaurants/laksa-king-glen-waverley-2.webp',
     ],
     description: `The Glen Waverley branch of Melbourne's iconic Laksa King, bringing the same award-winning curry laksa to Melbourne's south-east. Same Esmond Wong recipes that made the Flemington original a 25-year institution, now serving the large Malaysian community in the Glen Waverley and Box Hill areas.
 
@@ -367,7 +367,7 @@ Monday closed. QR code table ordering. Dinner bookings for 7 or more only.`,
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '(03) 8821 6161',
-    heroImage: 'https://images.unsplash.com/photo-1747493397738-56bfe5aa1d7b?w=800&q=80',
+    heroImage: '/restaurants/jalan-alor-mitcham.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1747493397738-56bfe5aa1d7b?w=400&q=80',
     ],
@@ -394,7 +394,7 @@ Dine-in, takeaway, delivery, and outdoor seating available. A popular local for 
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '(03) 9758 6535',
-    heroImage: 'https://images.unsplash.com/photo-1773023037647-fdbf575eef8d?w=800&q=80',
+    heroImage: '/restaurants/jalan-alor-ferntree-gully.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1773023037647-fdbf575eef8d?w=400&q=80',
     ],
@@ -421,7 +421,7 @@ Vegetarian options alongside the classic Malaysian hawker favourites. A reliable
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '(03) 9558 0560',
-    heroImage: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=800&q=80',
+    heroImage: '/restaurants/penang-road.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&q=80',
     ],
@@ -448,7 +448,7 @@ Open from early morning through to late evening. Counter service, table seating,
     isHalal: false,
     hasVegetarianOptions: false,
     phone: '0493 420 520',
-    heroImage: 'https://images.unsplash.com/photo-1771573754093-376c871475a6?w=800&q=80',
+    heroImage: '/restaurants/chan-kee-bkt.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1771573754093-376c871475a6?w=400&q=80',
     ],
@@ -471,12 +471,12 @@ For Malaysians in Melbourne's eastern suburbs missing a proper BKT fix, Chan Kee
     suburb: 'mount-waverley',
     address: '51 Centreway, Mount Waverley VIC 3149',
     coords: { lat: -37.8773, lng: 145.1288 },
-    priceRange: '$$',
+    priceRange: '$',
     isHalal: false,
     hasVegetarianOptions: true,
-    heroImage: 'https://images.unsplash.com/photo-1770966485209-e20d97337f1a?w=800&q=80',
+    heroImage: '/restaurants/lemak-boy.jpg',
     galleryImages: [
-      'https://images.unsplash.com/photo-1770966485209-e20d97337f1a?w=400&q=80',
+      '/restaurants/lemak-boy.jpg',
     ],
     description: `Lemak Boy in Mount Waverley is a Malaysian restaurant specialising in nasi lemak and local favourites, serving traditional dishes alongside some modern interpretations. Open daily, dine-in and takeaway, with kerbside pickup available.
 
@@ -500,7 +500,7 @@ A good neighbourhood Malaysian option for Mount Waverley, Glen Waverley, and Syn
     priceRange: '$',
     isHalal: false,
     hasVegetarianOptions: true,
-    heroImage: 'https://images.unsplash.com/photo-1759892984793-072f8ecac014?w=800&q=80',
+    heroImage: '/restaurants/matt-malaysian.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1759892984793-072f8ecac014?w=400&q=80',
     ],
@@ -526,7 +526,7 @@ Dine-in, takeaway, and delivery available. Vegetarian options on the menu. One o
     priceRange: '$$',
     isHalal: false,
     hasVegetarianOptions: false,
-    heroImage: 'https://images.unsplash.com/photo-1787329682500-04fa551dde92?w=800&q=80',
+    heroImage: '/restaurants/hainan-chicken.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1787329682500-04fa551dde92?w=400&q=80',
     ],
@@ -553,7 +553,7 @@ Also serves Malaysian Bak Kut Teh alongside the chicken rice. Located on Springv
     priceRange: '$$',
     isHalal: false,
     hasVegetarianOptions: true,
-    heroImage: 'https://images.unsplash.com/photo-1785310106550-70bdefc15917?w=800&q=80',
+    heroImage: '/restaurants/nan-yang-kopitiam.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1785310106550-70bdefc15917?w=400&q=80',
     ],
@@ -580,7 +580,7 @@ Delivery, dine-in, and takeaway all available. Vegetarian options on the menu. A
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '0401 263 939',
-    heroImage: 'https://images.unsplash.com/photo-1787561561485-e4bcc59aa60e?w=800&q=80',
+    heroImage: '/restaurants/lulus-cbd.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1787561561485-e4bcc59aa60e?w=400&q=80',
     ],
@@ -606,7 +606,7 @@ Vegetarian and vegan options available alongside the meat dishes. Outdoor seatin
     priceRange: '$$',
     isHalal: false,
     hasVegetarianOptions: true,
-    heroImage: 'https://images.unsplash.com/photo-1786099526800-0b44e28d2baf?w=800&q=80',
+    heroImage: '/restaurants/lulus-chadstone.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1786099526800-0b44e28d2baf?w=400&q=80',
     ],
@@ -636,7 +636,7 @@ Note: This location is newly opened and details including exact unit number and 
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '0421 906 988',
-    heroImage: 'https://images.unsplash.com/photo-1747493397717-f731d28655e0?w=800&q=80',
+    heroImage: '/restaurants/kakilang-cbd.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1747493397717-f731d28655e0?w=400&q=80',
     ],
@@ -663,7 +663,7 @@ The menu centres on CKT done properly — wok hei, prawns, cockles, lap cheong, 
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '0434 688 221',
-    heroImage: 'https://images.unsplash.com/photo-1757469878125-81a39eeab561?w=800&q=80',
+    heroImage: '/restaurants/kakilang-balwyn.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1757469878125-81a39eeab561?w=400&q=80',
     ],
