@@ -47,9 +47,9 @@ export const restaurants: Restaurant[] = [
     hasVegetarianOptions: true,
     phone: '(03) 9670 3137',
     website: 'https://www.mamak.com.au',
-    heroImage: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80',
+    heroImage: 'http://mamak.com.au/images/content/_hero/home_dining_room_full.jpg',
     galleryImages: [
-      'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80',
+      'http://mamak.com.au/images/content/_hero/356/home_-roti_flipper.jpg',
     ],
     description: `Mamak is an award-winning Malaysian restaurant on Lonsdale Street, bringing the energy of Kuala Lumpur's roadside mamak stalls to Melbourne CBD. Named after the Indian-Muslim traders who set up these iconic street food stalls across Malaysia, Mamak has become one of Melbourne's most loved Malaysian institutions.
 
@@ -79,9 +79,9 @@ The roti canai is stretched and flipped fresh to order right in front of you —
     hasVegetarianOptions: true,
     phone: '(03) 9372 6383',
     website: 'https://www.laksaking.com.au',
-    heroImage: 'https://images.unsplash.com/photo-1768703321790-e09a80a46f2c?w=800&q=80',
+    heroImage: 'https://www.laksaking.com.au/wp-content/uploads/Laksa-King-Kitchen-2-2-Curry-Laksa-083_HR-1-600x400.webp',
     galleryImages: [
-      'https://images.unsplash.com/photo-1768703321790-e09a80a46f2c?w=400&q=80',
+      'https://www.laksaking.com.au/wp-content/uploads/Laksa-King-Kitchen-2-2-Curry-Laksa-109_HR-600x400.webp',
     ],
     description: `Laksa King is a Melbourne institution. Founded in 1998 by Esmond Wong, this Flemington stalwart has been serving what many consider the best laksa in Melbourne for over 25 years. The cult following is real — peak times see queues out the door, and regulars plan their weeks around it.
 
@@ -110,9 +110,9 @@ The signature curry laksa has a rich, aromatic coconut broth built on a housemad
     isHalal: false,
     hasVegetarianOptions: true,
     website: 'https://www.rotibar.com.au',
-    heroImage: 'https://images.unsplash.com/photo-1768967032487-b6ef958a017e?w=800&q=80',
+    heroImage: 'https://rotibar.com.au/wp-content/uploads/2026/07/29.png',
     galleryImages: [
-      'https://images.unsplash.com/photo-1768967032487-b6ef958a017e?w=400&q=80',
+      'https://rotibar.com.au/wp-content/uploads/2026/07/30.png',
     ],
     description: `Roti Bar on Little Collins Street brings genuine Malaysian hawker cooking to the Melbourne CBD. Head chef Ray trained in Malaysia and brings that authenticity to every dish — the roti canai is hand-stretched fresh daily, the char kuey teow comes with that essential wok hei, and the curry laksa is built from a housemade paste.
 
@@ -139,9 +139,9 @@ Rated 4.5 stars from over 2,600 Google reviews, Roti Bar has quietly become one 
     isHalal: false,
     hasVegetarianOptions: true,
     website: 'https://www.kantan.com.au',
-    heroImage: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80',
+    heroImage: 'https://static.wixstatic.com/media/cf3356_43aaf4fbfa48451fa1d59dc3f76d7485~mv2.jpg/v1/crop/x_0,y_40,w_2683,h_2683/fill/w_800,h_600,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/kantan%20outside_edited.jpg',
     galleryImages: [
-      'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&q=80',
+      'https://static.wixstatic.com/media/cf3356_43aaf4fbfa48451fa1d59dc3f76d7485~mv2.jpg/v1/crop/x_0,y_40,w_2683,h_2683/fill/w_400,h_400,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/kantan%20outside_edited.jpg',
     ],
     description: `Kantan (meaning "easy" or "simple" in Malay) is a thoughtful Malaysian restaurant tucked into a quiet Fitzroy street, run by Hisham who focuses on regional Malaysian cuisine with an emphasis on the east coast flavours that rarely make it into Australian restaurants.
 
@@ -169,9 +169,9 @@ The menu goes beyond the standard favourites — Nasi Kerabu (blue rice salad), 
     hasVegetarianOptions: true,
     phone: '(03) 9329 1762',
     website: 'https://www.klbungaraya.com.au',
-    heroImage: 'https://images.unsplash.com/photo-1771574208067-b34d3ba9b201?w=800&q=80',
+    heroImage: 'https://klbungaraya.com.au/images/dish3.jpg',
     galleryImages: [
-      'https://images.unsplash.com/photo-1771574208067-b34d3ba9b201?w=400&q=80',
+      'https://klbungaraya.com.au/images/dish1.jpg',
     ],
     description: `KL Bunga Raya (Kuala Lumpur Hibiscus) brings Malaysian hawker-style and home-kitchen cooking to North Melbourne's vibrant Errol Street dining strip. The name pays homage to Malaysia's national flower, and the food honours the full breadth of Malaysian cuisine — from Chinese Malaysian dishes to Malay classics.
 
@@ -335,9 +335,9 @@ Halal certified, counter service, budget friendly, and open from breakfast throu
     hasVegetarianOptions: true,
     phone: '(03) 8555 0755',
     website: 'https://www.laksaking.com.au',
-    heroImage: 'https://images.unsplash.com/photo-1768703321790-e09a80a46f2c?w=800&q=80',
+    heroImage: 'https://www.laksaking.com.au/wp-content/uploads/Laksa-King-Kitchen-2-1-Noodle-Rice-060_HR-600x400.webp',
     galleryImages: [
-      'https://images.unsplash.com/photo-1768703321790-e09a80a46f2c?w=400&q=80',
+      'https://www.laksaking.com.au/wp-content/uploads/Laksa-King-Kitchen-1-2-Bigger-Plates-068_HR-600x400.webp',
     ],
     description: `The Glen Waverley branch of Melbourne's iconic Laksa King, bringing the same award-winning curry laksa to Melbourne's south-east. Same Esmond Wong recipes that made the Flemington original a 25-year institution, now serving the large Malaysian community in the Glen Waverley and Box Hill areas.
 
