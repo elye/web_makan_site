@@ -169,9 +169,9 @@ The menu goes beyond the standard favourites — Nasi Kerabu (blue rice salad), 
     hasVegetarianOptions: true,
     phone: '(03) 9329 1762',
     website: 'https://www.klbungaraya.com.au',
-    heroImage: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1771574208067-b34d3ba9b201?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80',
+      'https://images.unsplash.com/photo-1771574208067-b34d3ba9b201?w=400&q=80',
     ],
     description: `KL Bunga Raya (Kuala Lumpur Hibiscus) brings Malaysian hawker-style and home-kitchen cooking to North Melbourne's vibrant Errol Street dining strip. The name pays homage to Malaysia's national flower, and the food honours the full breadth of Malaysian cuisine — from Chinese Malaysian dishes to Malay classics.
 
@@ -226,9 +226,9 @@ Unpretentious, affordable, and consistent — the nasi lemak comes with a proper
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '0414 524 981',
-    heroImage: 'https://images.unsplash.com/photo-1768703321790-e09a80a46f2c?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1555126634-323283e090fa?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1768703321790-e09a80a46f2c?w=400&q=80',
+      'https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&q=80',
     ],
     description: `Laksa House 118 is a compact Malaysian restaurant on Lygon Street in Carlton, known for its rich, comforting laksa and quick turnaround. Sitting right on Melbourne's famous restaurant strip, it carves its own niche as the Malaysian option among the Italian heavyweights.
 
@@ -307,9 +307,9 @@ Vegetarian options available. Delivery through major platforms. A reliable local
     isHalal: true,
     hasVegetarianOptions: true,
     phone: '(03) 9372 0387',
-    heroImage: 'https://images.unsplash.com/photo-1770966485209-e20d97337f1a?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1787561582373-db063805fd11?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1770966485209-e20d97337f1a?w=400&q=80',
+      'https://images.unsplash.com/photo-1787561582373-db063805fd11?w=400&q=80',
     ],
     description: `Nasi Kandar Penang on Sydney Road brings the beloved Penang nasi kandar tradition to Brunswick. Nasi kandar is the original Penang street food — white rice piled high and then sauced with a mix of different curries poured over the top (called "banjir" or flooded), creating a glorious, intermingling pool of flavour.
 
@@ -367,9 +367,9 @@ Monday closed. QR code table ordering. Dinner bookings for 7 or more only.`,
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '(03) 8821 6161',
-    heroImage: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1747493397738-56bfe5aa1d7b?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80',
+      'https://images.unsplash.com/photo-1747493397738-56bfe5aa1d7b?w=400&q=80',
     ],
     description: `Jalan Alor is named after the iconic hawker food street in Kuala Lumpur — Jalan Alor in Bukit Bintang — where rows of open-air food stalls serve everything from char kway teow to satay until the early hours. This Mitcham branch brings that same casual, communal street food energy to Melbourne's east.
 
@@ -394,9 +394,9 @@ Dine-in, takeaway, delivery, and outdoor seating available. A popular local for 
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '(03) 9758 6535',
-    heroImage: 'https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1773023037647-fdbf575eef8d?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=400&q=80',
+      'https://images.unsplash.com/photo-1773023037647-fdbf575eef8d?w=400&q=80',
     ],
     description: `The Ferntree Gully branch of Jalan Alor sits inside Mountain Gate Shopping Centre, bringing authentic Malaysian flavours to Melbourne's outer east. Convenient location for families shopping at Mountain Gate, with delivery, takeaway, and dine-in all available.
 
@@ -421,9 +421,9 @@ Vegetarian options alongside the classic Malaysian hawker favourites. A reliable
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '(03) 9558 0560',
-    heroImage: 'https://images.unsplash.com/photo-1770966485209-e20d97337f1a?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1770966485209-e20d97337f1a?w=400&q=80',
+      'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&q=80',
     ],
     description: `The Springvale branch of Nasi Kandar Penang, right in the heart of one of Melbourne's most multicultural and food-rich suburbs. Nasi kandar is Penang's iconic counter service rice dish — you pick your rice, then point at the curries and sides you want piled on top, with the gravy "banjir" (flooded) over everything.
 
@@ -500,9 +500,9 @@ A good neighbourhood Malaysian option for Mount Waverley, Glen Waverley, and Syn
     priceRange: '$',
     isHalal: false,
     hasVegetarianOptions: true,
-    heroImage: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1759892984793-072f8ecac014?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80',
+      'https://images.unsplash.com/photo-1759892984793-072f8ecac014?w=400&q=80',
     ],
     description: `A relaxed, inviting Malaysian cafe in Dingley Village serving comfort food from breakfast through to dinner. Matt Malaysian Cafe covers all the bases — nasi lemak, laksa, mee goreng, and Malaysian small plates — in a welcoming neighbourhood setting.
 
@@ -553,9 +553,9 @@ Also serves Malaysian Bak Kut Teh alongside the chicken rice. Located on Springv
     priceRange: '$$',
     isHalal: false,
     hasVegetarianOptions: true,
-    heroImage: 'https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1785310106550-70bdefc15917?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=400&q=80',
+      'https://images.unsplash.com/photo-1785310106550-70bdefc15917?w=400&q=80',
     ],
     description: `Nan Yang Kopitiam (Nanyang means "South Seas" — the historical Chinese name for Southeast Asia) brings the classic Malaysian kopitiam experience to Glen Waverley. Steps from Glen Waverley station, it serves authentic Malaysian flavours across breakfast, brunch, lunch, and dinner with the warm, coffee-shop atmosphere of a traditional kopitiam.
 
@@ -580,9 +580,9 @@ Delivery, dine-in, and takeaway all available. Vegetarian options on the menu. A
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '0401 263 939',
-    heroImage: 'https://images.unsplash.com/photo-1791408842505-0e14eb77f5d8?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1787561561485-e4bcc59aa60e?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1791408842505-0e14eb77f5d8?w=400&q=80',
+      'https://images.unsplash.com/photo-1787561561485-e4bcc59aa60e?w=400&q=80',
     ],
     description: `Lulu's Malaysian Hawker is on Hardware Lane — Melbourne's famous laneway of outdoor restaurants — bringing authentic Malaysian street food to one of the city's most lively dining strips. The focus is char kway teow and hawker-style Malaysian dishes, served in an outdoor laneway setting that actually captures the open-air feel of a real hawker centre.
 
@@ -606,9 +606,9 @@ Vegetarian and vegan options available alongside the meat dishes. Outdoor seatin
     priceRange: '$$',
     isHalal: false,
     hasVegetarianOptions: true,
-    heroImage: 'https://images.unsplash.com/photo-1791408842505-0e14eb77f5d8?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1786099526800-0b44e28d2baf?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1791408842505-0e14eb77f5d8?w=400&q=80',
+      'https://images.unsplash.com/photo-1786099526800-0b44e28d2baf?w=400&q=80',
     ],
     description: `The Chadstone branch of Lulu's Malaysian Hawker, inside Australia's largest shopping centre. Same char kway teow and Malaysian hawker favourites as the Hardware Lane original, now accessible to Melbourne's south-east.
 
@@ -636,9 +636,9 @@ Note: This location is newly opened and details including exact unit number and 
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '0421 906 988',
-    heroImage: 'https://images.unsplash.com/photo-1791408842505-0e14eb77f5d8?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1747493397717-f731d28655e0?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1791408842505-0e14eb77f5d8?w=400&q=80',
+      'https://images.unsplash.com/photo-1747493397717-f731d28655e0?w=400&q=80',
     ],
     description: `Kakilang (meaning "fellow countryman" in Malay — the warm greeting Malaysians give each other abroad) is a CBD specialist dedicated to Char Koay Teow, the iconic Penang flat rice noodle dish that is arguably Malaysia's greatest street food export.
 
@@ -663,9 +663,9 @@ The menu centres on CKT done properly — wok hei, prawns, cockles, lap cheong, 
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '0434 688 221',
-    heroImage: 'https://images.unsplash.com/photo-1791408842505-0e14eb77f5d8?w=800&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1757469878125-81a39eeab561?w=800&q=80',
     galleryImages: [
-      'https://images.unsplash.com/photo-1791408842505-0e14eb77f5d8?w=400&q=80',
+      'https://images.unsplash.com/photo-1757469878125-81a39eeab561?w=400&q=80',
     ],
     description: `The Balwyn branch of Kakilang, bringing proper Penang-style Char Koay Teow to Melbourne's inner east. Same dedication to the classic CKT — the wok is screaming hot, the cockles are fresh, and the lap cheong adds that essential sweet-savoury depth.
 
