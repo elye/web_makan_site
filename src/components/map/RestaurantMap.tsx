@@ -107,7 +107,8 @@ export function RestaurantMap({
     }).addTo(map)
 
     // After paint: measure, add markers, then open popup
-    requestAnimationFrame(() => {
+    let popupTimer: ReturnType<typeof setTimeout> | undefined
+    const frame = requestAnimationFrame(() => {
       map.invalidateSize()
 
       let highlightedMarker: import('leaflet').Marker | null = null
@@ -131,15 +132,17 @@ export function RestaurantMap({
 
       // Open popup after a brief delay so the map has settled
       if (highlightedMarker) {
-        setTimeout(() => { (highlightedMarker as import('leaflet').Marker).openPopup() }, 300)
+        popupTimer = setTimeout(() => { (highlightedMarker as import('leaflet').Marker).openPopup() }, 300)
       }
     })
 
     return () => {
+      cancelAnimationFrame(frame)
+      if (popupTimer !== undefined) clearTimeout(popupTimer)
       map.remove()
       mapRef.current = null
     }
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [restaurants, highlightId, zoom, center])
 
   return (
     <div

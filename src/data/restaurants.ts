@@ -1,5 +1,5 @@
 export type PriceRange = '$' | '$$' | '$$$'
-export type Suburb = 'cbd' | 'richmond' | 'fitzroy' | 'footscray' | 'box-hill' | 'glen-waverley' | 'springvale' | 'clayton' | 'flemington' | 'carlton' | 'north-melbourne' | 'south-melbourne' | 'hawthorn' | 'brunswick' | 'mitcham' | 'ferntree-gully' | 'nunawading' | 'mount-waverley' | 'dingley-village' | 'balwyn' | 'chadstone'
+export type Suburb = 'cbd' | 'richmond' | 'fitzroy' | 'footscray' | 'box-hill' | 'glen-waverley' | 'springvale' | 'clayton' | 'flemington' | 'carlton' | 'north-melbourne' | 'south-melbourne' | 'hawthorn' | 'brunswick' | 'mitcham' | 'ferntree-gully' | 'nunawading' | 'mount-waverley' | 'dingley-village' | 'balwyn' | 'chadstone' | 'dandenong' | 'wheelers-hill' | 'forest-hill'
 
 export interface OpeningHours {
   days: string
@@ -211,7 +211,7 @@ Unpretentious, affordable, and consistent — the nasi lemak comes with a proper
     openingHours: [
       { days: 'Mon–Sun', hours: '11:00am – 10:00pm' },
     ],
-    tags: ['carlton', 'budget', 'student-friendly', 'nasi-lemak', 'late-night', 'since-2008'],
+    tags: ['carlton', 'student-friendly', 'nasi-lemak', 'late-night', 'since-2008'],
     atmosphere: 'Casual canteen vibes — counter service, plastic chairs, university crowd, affordable and no-frills.',
     parkingInfo: 'Street parking on Grattan St. Melbourne University tram stop nearby (Routes 1, 3, 3a, 5, 6, 16, 64, 67, 72).',
     featured: false,
@@ -239,7 +239,7 @@ Delivery and takeaway available. Good for a solo lunch or quick dinner before a 
     openingHours: [
       { days: 'Mon–Sun', hours: '1:30pm – 9:30pm' },
     ],
-    tags: ['carlton', 'lygon-street', 'laksa', 'budget', 'takeaway'],
+    tags: ['carlton', 'lygon-street', 'laksa', 'takeaway'],
     atmosphere: 'Small and simple — Lygon Street location, quick service, good for solo or couples.',
     parkingInfo: 'Paid parking on Lygon St. Tram stop directly outside (Routes 1, 8).',
     featured: false,
@@ -317,14 +317,14 @@ Vegetarian options available. Delivery through major platforms. A reliable local
     ],
     description: `Nasi Kandar Penang on Sydney Road brings the beloved Penang nasi kandar tradition to Brunswick. Nasi kandar is the original Penang street food — white rice piled high and then sauced with a mix of different curries poured over the top (called "banjir" or flooded), creating a glorious, intermingling pool of flavour.
 
-Halal certified, counter service, budget friendly, and open from breakfast through to dinner. A proper, unpretentious Malaysian canteen that Melbourne's north needed.`,
+Halal certified, counter service, and open from breakfast through to dinner. A proper, unpretentious Malaysian canteen that Melbourne's north needed.`,
     mustTry: ['Nasi Kandar', 'Nasi Lemak', 'Curry Chicken'],
     dishIds: ['nasi-lemak', 'rendang'],
     openingHours: [
       { days: 'Mon–Sun', hours: '7:30am – 9:00pm' },
     ],
-    tags: ['brunswick', 'halal', 'nasi-kandar', 'budget', 'counter-service', 'penang'],
-    atmosphere: 'No-frills counter service — Sydney Road location, budget-friendly, quick and casual.',
+    tags: ['brunswick', 'halal', 'nasi-kandar', 'counter-service', 'penang'],
+    atmosphere: 'No-frills counter service — Sydney Road location, quick and casual.',
     parkingInfo: 'Street parking on Sydney Rd. Tram stop directly outside (Route 19).',
     featured: false,
   },
@@ -384,7 +384,7 @@ Dine-in, takeaway, delivery, and outdoor seating available. A popular local for 
     openingHours: [
       { days: 'Mon–Sun', hours: '11:00am – 9:30pm' },
     ],
-    tags: ['mitcham', 'east-melbourne', 'hawker-style', 'casual', 'street-food'],
+    tags: ['mitcham', 'east-melbourne', 'hawker-style', 'casual', 'street-food', 'budget'],
     atmosphere: 'Casual Malaysian hawker-style — relaxed, outdoor seating available, quick service.',
     parkingInfo: 'Free parking at Britannia Mall car park. Mitcham train station (Belgrave/Lilydale lines) a short walk.',
     featured: false,
@@ -412,7 +412,7 @@ Vegetarian options alongside the classic Malaysian hawker favourites. A reliable
     openingHours: [
       { days: 'Mon–Sun', hours: '11:00am – 9:30pm' },
     ],
-    tags: ['ferntree-gully', 'outer-east', 'shopping-centre', 'hawker-style', 'family'],
+    tags: ['ferntree-gully', 'outer-east', 'shopping-centre', 'hawker-style', 'family', 'budget'],
     atmosphere: 'Shopping centre Malaysian restaurant — casual, family-friendly, convenient location.',
     parkingInfo: 'Free parking at Mountain Gate Shopping Centre. Easy freeway access via Burwood Highway.',
     featured: false,
@@ -424,7 +424,7 @@ Vegetarian options alongside the classic Malaysian hawker favourites. A reliable
     address: '353 Springvale Rd, Springvale VIC 3171',
     coords: { lat: -37.9496, lng: 145.1516 },
     priceRange: '$',
-    isHalal: false,
+    isHalal: true,
     hasVegetarianOptions: true,
     phone: '(03) 9558 0560',
     website: 'https://nasikandarpenangspringvale.lifeintouch.net',
@@ -434,14 +434,14 @@ Vegetarian options alongside the classic Malaysian hawker favourites. A reliable
     ],
     description: `The Springvale branch of Nasi Kandar Penang, right in the heart of one of Melbourne's most multicultural and food-rich suburbs. Nasi kandar is Penang's iconic counter service rice dish — you pick your rice, then point at the curries and sides you want piled on top, with the gravy "banjir" (flooded) over everything.
 
-Open from early morning through to late evening. Counter service, table seating, takeaway, and delivery. Budget-friendly and consistent — the perfect Malaysian feed in Melbourne's south-east.`,
+Open from early morning through to late evening. Counter service, table seating, takeaway, and delivery. Consistent and convenient — the perfect Malaysian feed in Melbourne's south-east.`,
     mustTry: ['Nasi Kandar', 'Nasi Lemak', 'Curry Chicken', 'Teh Tarik'],
     dishIds: ['nasi-lemak', 'rendang', 'teh-tarik'],
     openingHours: [
       { days: 'Mon–Sun', hours: '7:00am – 10:30pm' },
     ],
-    tags: ['springvale', 'nasi-kandar', 'budget', 'counter-service', 'early-opening', 'south-east'],
-    atmosphere: 'Casual counter service — busy, multicultural neighbourhood, budget-friendly.',
+    tags: ['springvale', 'nasi-kandar', 'counter-service', 'early-opening', 'south-east', 'halal'],
+    atmosphere: 'Casual counter service — busy, multicultural neighbourhood.',
     parkingInfo: 'Street parking on Springvale Rd. Springvale train station (Cranbourne/Pakenham lines) nearby.',
     featured: false,
   },
@@ -506,7 +506,7 @@ A good neighbourhood Malaysian option for Mount Waverley, Glen Waverley, and Syn
     address: '2 Garden Blvd, Dingley Village VIC 3172',
     coords: { lat: -37.9808, lng: 145.1256 },
     priceRange: '$',
-    isHalal: false,
+    isHalal: true,
     hasVegetarianOptions: true,
     heroImage: '/restaurants/matt-malaysian.jpg',
     galleryImages: [
@@ -520,7 +520,7 @@ Dine-in, takeaway, and delivery available. Vegetarian options on the menu. One o
     openingHours: [
       { days: 'Mon–Sun', hours: '10:00am – 9:00pm' },
     ],
-    tags: ['dingley-village', 'south-east', 'casual', 'cafe', 'neighbourhood', 'budget'],
+    tags: ['dingley-village', 'south-east', 'casual', 'cafe', 'neighbourhood', 'halal'],
     atmosphere: 'Relaxed cafe atmosphere — comfortable, welcoming, good for families and casual meals.',
     parkingInfo: 'Free parking at Garden Blvd. Dingley Village is best accessed by car.',
     featured: false,
@@ -574,7 +574,7 @@ Delivery, dine-in, and takeaway all available. Vegetarian options on the menu. A
     openingHours: [
       { days: 'Mon–Sun', hours: '10:00am – 9:30pm' },
     ],
-    tags: ['glen-waverley', 'kopitiam', 'all-day', 'train-station', 'casual', 'nanyang'],
+    tags: ['glen-waverley', 'kopitiam', 'all-day', 'train-station', 'casual', 'nanyang', 'budget'],
     atmosphere: 'Traditional kopitiam feel — all-day cafe atmosphere, steps from Glen Waverley station.',
     parkingInfo: 'Glen Waverley train station directly adjacent. The Glen shopping centre parking 5 minutes walk.',
     featured: false,
@@ -691,6 +691,80 @@ Dine-in, takeaway, and delivery. Vegetarian options available. A welcome Malaysi
     parkingInfo: 'Street parking on Belmore Rd. Tram on Whitehorse Rd nearby (Route 109).',
     featured: false,
   },
+  {
+    id: 'bliss-corner-dandenong',
+    name: 'Bliss Corner',
+    suburb: 'dandenong',
+    address: '2A Princes Hwy, Dandenong VIC 3175',
+    coords: { lat: -37.9830, lng: 145.2121 },
+    priceRange: '$$',
+    isHalal: false,
+    hasVegetarianOptions: false,
+    heroImage: 'https://images.unsplash.com/photo-1555126634-323283e090fa?w=800&q=80',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1555126634-323283e090fa?w=800&q=80',
+    ],
+    description: `Bliss Corner is a Malaysian restaurant on Princes Highway in Dandenong, offering a casual place to enjoy Malaysian comfort food.
+
+The menu includes char siu dry noodles, chilli pan mee, and roasted chicken rice. It's a budget food option for those looking for noodle or rice dishes in Melbourne's south-east.`,
+    mustTry: ['Char Siu Dry Noodles', 'Chilli Pan Mee', 'Roasted Chicken Rice'],
+    dishIds: [],
+    openingHours: [],
+    tags: ['dandenong', 'malaysian', 'budget', 'noodles', 'rice'],
+    atmosphere: 'Casual Malaysian dining.',
+    parkingInfo: 'Check local parking near Princes Highway.',
+    featured: false,
+  },
+  {
+    id: 'bliss-kitchen-wheelers-hill',
+    name: 'Bliss Kitchen',
+    suburb: 'wheelers-hill',
+    address: 'Shop T42, HomeCo. Brandon Park, 580 Ferntree Gully Rd, Wheelers Hill VIC 3150',
+    coords: { lat: -37.9054, lng: 145.1624 },
+    priceRange: '$$',
+    isHalal: false,
+    hasVegetarianOptions: false,
+    phone: '0423 187 888',
+    website: 'https://www.facebook.com/blisskitchenmelbourne/',
+    heroImage: 'https://images.unsplash.com/photo-1555126634-323283e090fa?w=800&q=80',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1555126634-323283e090fa?w=800&q=80',
+    ],
+    description: `Bliss Kitchen is a Malaysian restaurant at HomeCo. Brandon Park in Wheelers Hill, offering casual dining at the shopping centre.
+
+The menu includes familiar Malaysian favourites such as nasi lemak, char kway teow, and curry laksa. It's a convenient place to stop for a meal while visiting Brandon Park.`,
+    mustTry: ['Nasi Lemak', 'Char Kway Teow', 'Curry Laksa'],
+    dishIds: ['nasi-lemak', 'char-kway-teow', 'laksa'],
+    openingHours: [],
+    tags: ['wheelers-hill', 'malaysian', 'homeco-brandon-park', 'nasi-lemak', 'char-kway-teow', 'laksa'],
+    atmosphere: 'Casual Malaysian dining in a shopping centre.',
+    parkingInfo: 'Parking at HomeCo. Brandon Park.',
+    featured: false,
+  },
+  {
+    id: 'kl-malaysian-hawker-forest-hill',
+    name: 'KL Malaysian Hawker',
+    suburb: 'forest-hill',
+    address: 'Shop 127, Forest Hill Chase, 270 Canterbury Rd, Forest Hill VIC 3131',
+    coords: { lat: -37.8355, lng: 145.1645 },
+    priceRange: '$$',
+    isHalal: false,
+    hasVegetarianOptions: false,
+    heroImage: 'https://images.unsplash.com/photo-1747493397738-56bfe5aa1d7b?w=800&q=80',
+    galleryImages: [
+      'https://images.unsplash.com/photo-1747493397738-56bfe5aa1d7b?w=800&q=80',
+    ],
+    description: `KL Malaysian Hawker brings Malaysian hawker-style food to Forest Hill Chase. Find it at Shop 127 in the shopping centre on Canterbury Road.
+
+The menu includes wok-fried noodles, rich curries, nasi lemak, and traditional rice dishes. Its casual setting makes it an option for a Malaysian meal while visiting the centre.`,
+    mustTry: ['Wok-fried Noodles', 'Nasi Lemak', 'Traditional Rice Dishes'],
+    dishIds: ['nasi-lemak'],
+    openingHours: [],
+    tags: ['forest-hill', 'malaysian', 'forest-hill-chase', 'hawker-style', 'nasi-lemak', 'noodles'],
+    atmosphere: 'Casual Malaysian hawker dining in a shopping centre.',
+    parkingInfo: 'Parking at Forest Hill Chase.',
+    featured: false,
+  },
 ]
 
 export const suburbLabels: Record<Suburb, string> = {
@@ -715,6 +789,9 @@ export const suburbLabels: Record<Suburb, string> = {
   'dingley-village': 'Dingley Village',
   'balwyn': 'Balwyn',
   'chadstone': 'Chadstone',
+  'dandenong': 'Dandenong',
+  'wheelers-hill': 'Wheelers Hill',
+  'forest-hill': 'Forest Hill',
 }
 
 export const priceRangeLabel: Record<PriceRange, string> = {

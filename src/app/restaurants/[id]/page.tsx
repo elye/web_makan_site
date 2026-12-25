@@ -1,23 +1,21 @@
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
-import dynamic from 'next/dynamic'
 import { ArrowLeft, MapPin, Clock, CheckCircle, XCircle, ExternalLink } from 'lucide-react'
 import { restaurants, suburbLabels } from '@/data/restaurants'
 import { dishes } from '@/data/dishes'
 import { DishCard } from '@/components/DishCard'
-
-const RestaurantMap = dynamic(
-  () => import('@/components/map/RestaurantMap').then(m => m.RestaurantMap),
-  { ssr: false, loading: () => <div className="w-full h-64 bg-gray-100 rounded-2xl animate-pulse" /> }
-)
+import { RestaurantMapClient } from '@/components/map/MapClientWrappers'
 
 export function generateStaticParams() {
   return restaurants.map(r => ({ id: r.id }))
 }
 
-export function generateMetadata({ params }: { params: { id: string } }) {
-  const restaurant = restaurants.find(r => r.id === params.id)
+type RestaurantPageProps = { params: Promise<{ id: string }> }
+
+export async function generateMetadata({ params }: RestaurantPageProps) {
+  const { id } = await params
+  const restaurant = restaurants.find(r => r.id === id)
   if (!restaurant) return {}
   return {
     title: `${restaurant.name} — myMakan Melbourne`,
@@ -25,8 +23,9 @@ export function generateMetadata({ params }: { params: { id: string } }) {
   }
 }
 
-export default function RestaurantPage({ params }: { params: { id: string } }) {
-  const restaurant = restaurants.find(r => r.id === params.id)
+export default async function RestaurantPage({ params }: RestaurantPageProps) {
+  const { id } = await params
+  const restaurant = restaurants.find(r => r.id === id)
   if (!restaurant) notFound()
 
   const servingDishes = dishes.filter(d => restaurant.dishIds.includes(d.id))
@@ -159,8 +158,8 @@ export default function RestaurantPage({ params }: { params: { id: string } }) {
                     <div className="text-xs text-gray-400">Halal</div>
                     <div className="flex items-center gap-1 mt-0.5">
                       {restaurant.isHalal
-                        ? <><CheckCircle className="w-4 h-4 text-pandan-600" /><span className="text-sm font-medium text-pandan-700">Yes, Halal certified</span></>
-                        : <><XCircle className="w-4 h-4 text-gray-300" /><span className="text-sm text-gray-500">Not Halal certified</span></>
+                        ? <><CheckCircle className="w-4 h-4 text-pandan-600" /><span className="text-sm font-medium text-pandan-700">Yes, halal food</span></>
+                        : <><XCircle className="w-4 h-4 text-gray-300" /><span className="text-sm text-gray-500">Not listed as halal</span></>
                       }
                     </div>
                   </div>
@@ -181,15 +180,19 @@ export default function RestaurantPage({ params }: { params: { id: string } }) {
               </div>
 
               {/* Opening hours */}
-              <h3 className="font-bold text-kopi mb-3 text-sm">Opening Hours</h3>
-              <div className="space-y-1.5">
-                {restaurant.openingHours.map((oh, i) => (
-                  <div key={i} className="flex justify-between text-sm">
-                    <span className="text-gray-500 font-medium">{oh.days}</span>
-                    <span className={`font-medium ${oh.hours === 'Closed' ? 'text-chili-400' : 'text-kopi'}`}>{oh.hours}</span>
+              {restaurant.openingHours.length > 0 && (
+                <>
+                  <h3 className="font-bold text-kopi mb-3 text-sm">Opening Hours</h3>
+                  <div className="space-y-1.5">
+                    {restaurant.openingHours.map((oh, i) => (
+                      <div key={i} className="flex justify-between text-sm">
+                        <span className="text-gray-500 font-medium">{oh.days}</span>
+                        <span className={`font-medium ${oh.hours === 'Closed' ? 'text-chili-400' : 'text-kopi'}`}>{oh.hours}</span>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
+                </>
+              )}
 
               {restaurant.website && (
                 <a
@@ -220,7 +223,7 @@ export default function RestaurantPage({ params }: { params: { id: string } }) {
         {/* Map */}
         <div className="mt-10">
           <h2 className="section-title text-2xl mb-4">📍 Find us on the map</h2>
-          <RestaurantMap
+          <RestaurantMapClient
             restaurants={[restaurant]}
             highlightId={restaurant.id}
             height="320px"

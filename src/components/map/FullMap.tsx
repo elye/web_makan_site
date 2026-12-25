@@ -137,7 +137,7 @@ export function FullMap({ restaurants }: Props) {
     map.on('click', () => setSelectedId(null))
 
     // After React paints: measure size, add all pins, fit bounds
-    requestAnimationFrame(() => {
+    const frame = requestAnimationFrame(() => {
       map.invalidateSize()
       mapReadyRef.current = true
 
@@ -162,6 +162,7 @@ export function FullMap({ restaurants }: Props) {
     })
 
     return () => {
+      cancelAnimationFrame(frame)
       map.remove()
       mapRef.current = null
       mapReadyRef.current = false

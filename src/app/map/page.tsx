@@ -1,21 +1,6 @@
-import dynamic from 'next/dynamic'
 import { restaurants } from '@/data/restaurants'
 import { MapPin } from 'lucide-react'
-
-const FullMap = dynamic(
-  () => import('@/components/map/FullMap').then(m => m.FullMap),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="flex-1 flex items-center justify-center bg-gray-50 min-h-[400px]">
-        <div className="text-center">
-          <div className="text-4xl mb-3 animate-pulse">🗺️</div>
-          <p className="text-gray-500 text-sm">Loading map…</p>
-        </div>
-      </div>
-    ),
-  }
-)
+import { FullMapClient } from '@/components/map/MapClientWrappers'
 
 export const metadata = {
   title: 'Map — Find Malaysian Food Near You | myMakan',
@@ -40,7 +25,7 @@ export default function MapPage() {
 
       {/* Full-height map + sidebar */}
       <div className="flex-1 overflow-hidden" style={{ minHeight: 0 }}>
-        <FullMap restaurants={restaurants} />
+        <FullMapClient restaurants={restaurants} />
       </div>
     </div>
   )

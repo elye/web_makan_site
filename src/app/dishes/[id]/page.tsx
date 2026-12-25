@@ -12,8 +12,11 @@ export function generateStaticParams() {
   return dishes.map(d => ({ id: d.id }))
 }
 
-export function generateMetadata({ params }: { params: { id: string } }) {
-  const dish = dishes.find(d => d.id === params.id)
+type DishPageProps = { params: Promise<{ id: string }> }
+
+export async function generateMetadata({ params }: DishPageProps) {
+  const { id } = await params
+  const dish = dishes.find(d => d.id === id)
   if (!dish) return {}
   return {
     title: `${dish.name} in Melbourne — myMakan`,
@@ -21,8 +24,9 @@ export function generateMetadata({ params }: { params: { id: string } }) {
   }
 }
 
-export default function DishPage({ params }: { params: { id: string } }) {
-  const dish = dishes.find(d => d.id === params.id)
+export default async function DishPage({ params }: DishPageProps) {
+  const { id } = await params
+  const dish = dishes.find(d => d.id === id)
   if (!dish) notFound()
 
   const servingRestaurants = restaurants.filter(r => r.dishIds.includes(dish.id))

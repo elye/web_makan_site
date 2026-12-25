@@ -177,7 +177,7 @@ export default function RestaurantsPage() {
                 <div className="flex flex-col gap-2">
                   <label className="flex items-center gap-2 cursor-pointer">
                     <input type="checkbox" checked={halalOnly} onChange={e => setHalalOnly(e.target.checked)} className="w-4 h-4 accent-chili-600" />
-                    <span className="text-sm text-gray-700">✓ Halal certified only</span>
+                    <span className="text-sm text-gray-700">✓ Halal only</span>
                   </label>
                   <label className="flex items-center gap-2 cursor-pointer">
                     <input type="checkbox" checked={vegOnly} onChange={e => setVegOnly(e.target.checked)} className="w-4 h-4 accent-chili-600" />

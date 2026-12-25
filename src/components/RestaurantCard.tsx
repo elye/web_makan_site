@@ -54,7 +54,7 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
           {/* Hours */}
           <div className="flex items-center gap-1 text-xs text-gray-500 pt-2 border-t border-gray-100">
             <Clock className="w-3 h-3" />
-            <span>{todayHours.days}: {todayHours.hours}</span>
+            <span>{todayHours ? `${todayHours.days}: ${todayHours.hours}` : 'Hours not listed'}</span>
           </div>
         </div>
       </div>
