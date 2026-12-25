@@ -198,6 +198,7 @@ The menu spans Nasi Lemak with Beef Rendang, Roast Duck Laksa, Salted Egg Yolk C
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '(03) 9348 4900',
+    website: 'https://nasilemakhouse.com.au',
     heroImage: '/restaurants/nasi-lemak-house.jpg',
     galleryImages: [
       '/restaurants/lemak-boy.jpg',
@@ -253,6 +254,7 @@ Delivery and takeaway available. Good for a solo lunch or quick dinner before a 
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '(03) 9690 0536',
+    website: 'https://www.penangroad.com.au',
     heroImage: '/restaurants/penang-road.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&q=80',
@@ -280,6 +282,7 @@ Small plates and sharing dishes alongside mains make it great for groups. Delive
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '(03) 9819 2888',
+    website: 'https://www.laksagarden.com.au',
     heroImage: '/restaurants/laksa-house-118.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&q=80',
@@ -307,6 +310,7 @@ Vegetarian options available. Delivery through major platforms. A reliable local
     isHalal: true,
     hasVegetarianOptions: true,
     phone: '(03) 9372 0387',
+    website: 'https://nasikandarpenangbrunswick.lifeintouch.net',
     heroImage: '/restaurants/nasi-kandar-brunswick.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1787561582373-db063805fd11?w=400&q=80',
@@ -367,6 +371,7 @@ Monday closed. QR code table ordering. Dinner bookings for 7 or more only.`,
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '(03) 8821 6161',
+    website: 'https://jalanalor-mitcham.tuckerfox.com.au',
     heroImage: '/restaurants/jalan-alor-mitcham.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1747493397738-56bfe5aa1d7b?w=400&q=80',
@@ -394,6 +399,7 @@ Dine-in, takeaway, delivery, and outdoor seating available. A popular local for 
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '(03) 9758 6535',
+    website: 'https://jalan-alor-ferntree-gully.tuckerfox.com.au',
     heroImage: '/restaurants/jalan-alor-ferntree-gully.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1773023037647-fdbf575eef8d?w=400&q=80',
@@ -421,6 +427,7 @@ Vegetarian options alongside the classic Malaysian hawker favourites. A reliable
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '(03) 9558 0560',
+    website: 'https://nasikandarpenangspringvale.lifeintouch.net',
     heroImage: '/restaurants/penang-road.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&q=80',
@@ -448,6 +455,7 @@ Open from early morning through to late evening. Counter service, table seating,
     isHalal: false,
     hasVegetarianOptions: false,
     phone: '0493 420 520',
+    website: 'https://jbklangbakkutteh.wixsite.com/my-site-2',
     heroImage: '/restaurants/chan-kee-bkt.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1771573754093-376c871475a6?w=400&q=80',
@@ -553,6 +561,7 @@ Also serves Malaysian Bak Kut Teh alongside the chicken rice. Located on Springv
     priceRange: '$$',
     isHalal: false,
     hasVegetarianOptions: true,
+    website: 'https://www.facebook.com/nanyangglen',
     heroImage: '/restaurants/nan-yang-kopitiam.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1785310106550-70bdefc15917?w=400&q=80',
@@ -636,6 +645,7 @@ Note: This location is newly opened and details including exact unit number and 
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '0421 906 988',
+    website: 'https://kakilangckt.com/index.php/about-us/',
     heroImage: '/restaurants/kakilang-cbd.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1747493397717-f731d28655e0?w=400&q=80',
@@ -663,6 +673,7 @@ The menu centres on CKT done properly — wok hei, prawns, cockles, lap cheong, 
     isHalal: false,
     hasVegetarianOptions: true,
     phone: '0434 688 221',
+    website: 'https://kakilangckt.com/index.php/about-us/',
     heroImage: '/restaurants/kakilang-balwyn.jpg',
     galleryImages: [
       'https://images.unsplash.com/photo-1757469878125-81a39eeab561?w=400&q=80',

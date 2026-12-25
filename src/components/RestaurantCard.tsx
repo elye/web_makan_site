@@ -23,20 +23,6 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
             className="object-cover group-hover:scale-105 transition-transform duration-500"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
-          {/* Price badge */}
-          <div className="absolute top-3 left-3">
-            <span className="bg-white/90 backdrop-blur-sm text-xs font-bold px-2.5 py-1 rounded-full text-kopi">
-              {restaurant.priceRange}
-            </span>
-          </div>
-          {/* Featured */}
-          {restaurant.featured && (
-            <div className="absolute top-3 right-3">
-              <span className="bg-turmeric-400 text-kopi text-xs font-bold px-2.5 py-1 rounded-full">
-                ★ Featured
-              </span>
-            </div>
-          )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
         </div>
 
@@ -59,13 +45,6 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
             {restaurant.hasVegetarianOptions && (
               <span className="text-xs bg-green-50 text-green-700 px-2 py-0.5 rounded-full font-medium">🥬 Veg options</span>
             )}
-            <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
-              restaurant.priceRange === '$' ? 'bg-blue-50 text-blue-700' :
-              restaurant.priceRange === '$$' ? 'bg-purple-50 text-purple-700' :
-              'bg-pink-50 text-pink-700'
-            }`}>
-              {restaurant.priceRange === '$' ? 'Budget friendly' : restaurant.priceRange === '$$' ? 'Mid-range' : 'Fine dining'}
-            </span>
           </div>
 
           <p className="text-xs text-gray-600 line-clamp-2 mb-3">

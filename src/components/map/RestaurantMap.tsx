@@ -46,14 +46,11 @@ function popupHtml(r: Restaurant) {
   const halal = r.isHalal
     ? '<span style="background:#dcfce7;color:#166534;font-size:11px;padding:2px 7px;border-radius:999px;font-weight:600;">✓ Halal</span>'
     : ''
-  const price = `<span style="background:#f3f4f6;color:#374151;font-size:11px;padding:2px 7px;border-radius:999px;font-weight:600;">${r.priceRange}</span>`
   return `
     <div style="font-family:Inter,system-ui,sans-serif;min-width:200px;max-width:240px;">
       <div style="font-weight:700;font-size:14px;margin-bottom:3px;color:#3d2314;">${r.name}</div>
       <div style="font-size:12px;color:#6b7280;margin-bottom:6px;">${r.address}</div>
-      <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
-        ${price}${halal}
-      </div>
+      ${halal ? `<div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;">${halal}</div>` : ''}
       <a href="/restaurants/${r.id}"
         style="display:block;text-align:center;background:#ed1515;color:white;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:600;text-decoration:none;">
         View Restaurant →

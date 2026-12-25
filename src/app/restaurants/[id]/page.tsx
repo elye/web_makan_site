@@ -2,8 +2,8 @@ import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
-import { ArrowLeft, MapPin, Clock, CheckCircle, XCircle } from 'lucide-react'
-import { restaurants, suburbLabels, priceRangeLabel } from '@/data/restaurants'
+import { ArrowLeft, MapPin, Clock, CheckCircle, XCircle, ExternalLink } from 'lucide-react'
+import { restaurants, suburbLabels } from '@/data/restaurants'
 import { dishes } from '@/data/dishes'
 import { DishCard } from '@/components/DishCard'
 
@@ -63,9 +63,6 @@ export default function RestaurantPage({ params }: { params: { id: string } }) {
                 ✓ Halal
               </span>
             )}
-            <span className="bg-white/20 backdrop-blur-sm text-white text-xs px-3 py-1 rounded-full font-bold">
-              {restaurant.priceRange}
-            </span>
           </div>
           <h1 className="text-4xl md:text-5xl font-black text-white" style={{ fontFamily: 'Playfair Display, serif' }}>
             {restaurant.name}
@@ -134,7 +131,7 @@ export default function RestaurantPage({ params }: { params: { id: string } }) {
 
             {/* Tags */}
             <div className="flex flex-wrap gap-2">
-              {restaurant.tags.map(tag => (
+              {restaurant.tags.filter(tag => !['budget', 'mid-range', 'fine-dining'].includes(tag)).map(tag => (
                 <span
                   key={tag}
                   className="text-xs bg-gray-100 text-gray-600 px-3 py-1.5 rounded-full"
@@ -152,7 +149,6 @@ export default function RestaurantPage({ params }: { params: { id: string } }) {
 
               {/* Quick facts */}
               <div className="space-y-3 mb-5 pb-5 border-b border-gray-100">
-                <InfoRow icon="💰" label="Price Range" value={`${restaurant.priceRange} — ${priceRangeLabel[restaurant.priceRange]}`} />
                 <InfoRow icon="📍" label="Suburb" value={suburbLabels[restaurant.suburb]} />
                 {restaurant.phone && <InfoRow icon="📞" label="Phone" value={restaurant.phone} />}
                 {restaurant.established && <InfoRow icon="🏠" label="Est." value={restaurant.established.toString()} />}
@@ -194,6 +190,18 @@ export default function RestaurantPage({ params }: { params: { id: string } }) {
                   </div>
                 ))}
               </div>
+
+              {restaurant.website && (
+                <a
+                  href={restaurant.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary w-full text-center mt-5 flex items-center justify-center gap-2 text-sm"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  Visit Website
+                </a>
+              )}
 
               {/* Address link */}
               <a

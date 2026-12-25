@@ -55,10 +55,7 @@ function popupHtml(r: Restaurant) {
   return `<div style="font-family:Inter,system-ui,sans-serif;min-width:190px;">
     <div style="font-weight:700;font-size:14px;color:#3d2314;margin-bottom:2px;">${r.name}</div>
     <div style="font-size:11px;color:#9ca3af;margin-bottom:8px;">${r.address}</div>
-    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;">
-      <span style="background:#f3f4f6;color:#374151;font-size:11px;padding:2px 7px;border-radius:999px;font-weight:600;">${r.priceRange}</span>
-      ${halal}
-    </div>
+    ${halal ? `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;">${halal}</div>` : ''}
     <a href="/restaurants/${r.id}" style="display:block;text-align:center;background:#ed1515;color:white;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:600;text-decoration:none;">View Restaurant →</a>
   </div>`
 }
@@ -385,10 +382,7 @@ export function FullMap({ restaurants }: Props) {
                         <span className="truncate">{suburbLabels[r.suburb]}</span>
                         {dist !== null && <span className="text-blue-500 font-medium flex-shrink-0">· {dist.toFixed(1)} km</span>}
                       </div>
-                      <div className="flex items-center gap-1.5 mt-1">
-                        <span className="text-xs text-gray-400">{r.priceRange}</span>
-                        {r.isHalal && <span className="text-xs bg-pandan-100 text-pandan-700 px-1.5 py-0.5 rounded-full">Halal</span>}
-                      </div>
+                      {r.isHalal && <div className="mt-1"><span className="text-xs bg-pandan-100 text-pandan-700 px-1.5 py-0.5 rounded-full">Halal</span></div>}
                     </div>
                     <ChevronRight className={`w-4 h-4 flex-shrink-0 ${isSelected ? 'text-chili-500' : 'text-gray-200'}`} />
                   </div>
@@ -408,10 +402,11 @@ export function FullMap({ restaurants }: Props) {
               </button>
             </div>
             <div className="text-xs text-gray-400 mb-3">{selectedRestaurant.address}</div>
-            <div className="flex gap-2 mb-3">
-              {selectedRestaurant.isHalal && <span className="text-xs bg-pandan-100 text-pandan-700 px-2 py-0.5 rounded-full font-medium">✓ Halal</span>}
-              <span className="text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full font-medium">{selectedRestaurant.priceRange}</span>
-            </div>
+            {selectedRestaurant.isHalal && (
+              <div className="mb-3">
+                <span className="text-xs bg-pandan-100 text-pandan-700 px-2 py-0.5 rounded-full font-medium">✓ Halal</span>
+              </div>
+            )}
             <Link href={`/restaurants/${selectedRestaurant.id}`}
               className="block w-full text-center bg-chili-600 hover:bg-chili-700 text-white py-2.5 rounded-xl text-sm font-semibold transition-colors">
               View Full Details →
