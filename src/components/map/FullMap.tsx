@@ -81,6 +81,11 @@ const SUBURB_CENTROIDS: Record<string, [number, number]> = {
   'glen-waverley': [-37.8793, 145.1631],
   'springvale': [-37.9500, 145.1500],
   'clayton': [-37.9140, 145.1240],
+  'forest hill': [-37.8363, 145.1691],
+  'forest-hill': [-37.8363, 145.1691],
+  'vermont': [-37.8380, 145.1984],
+  'burwood': [-37.8496, 145.1114],
+  'knoxfield': [-37.8898, 145.2496],
   'city': [-37.8136, 144.9631],
 }
 
